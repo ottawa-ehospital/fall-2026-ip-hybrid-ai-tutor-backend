@@ -1,0 +1,5 @@
+# Known advisories that CI's pip-audit step ignores (task Z13). Every other advisory fails the build.
+# One ID per line; the reason and the plan next to it. Review this list whenever a dependency changes.
+#
+# Currently empty: the former transformers 4.57.x entries (PYSEC-2025-217, PYSEC-2026-2288, -2289, -2290,
+# -3929, -4174) were fixed by moving to transformers 5 (task Z27, L3).

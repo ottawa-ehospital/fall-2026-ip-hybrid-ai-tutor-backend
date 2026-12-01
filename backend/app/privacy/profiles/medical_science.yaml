@@ -1,0 +1,13 @@
+# Medical science: the full v3 health rules (guide 4.7).
+extends: base
+recognizers:
+  - health_context   # condition and medicine names next to a personal statement
+  - health_extra     # readings, symptoms with a duration, ...
+  - fr_health
+health_detail_policy: generalize   # a checked hypothetical rewrite may go to the cloud (approved 20 Oct 2026)
+checkers: [medical_safety]
+medical_disclaimer: true           # "not medical advice"
+prompt: health                     # the health-education tutor and its safety rules (task Z16)
+consent_note: >-
+  Questions about your own health are answered by the course's local model; at most a general rewrite
+  without your personal details may go to an external service. The tutor does not give medical advice.

@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+
+# Node
+node_modules/
+
+# Secrets and local data
+.env
+data/*.db
+data/*.db-journal
+# course-material uploads from the dashboard
+data/topics/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# frontend repository checked out by CI for the proxy image
+/frontend-repo/
+
+# E4 raw payload capture (large; the report is kept)
+eval/privacy-audit/results/cloud_requests.jsonl
+
+# SQLite sidecars of v3 databases
+data/*.db-wal
+data/*.db-shm
+
+# Vite cache when the dev server is started from the repository root
+/.vite/
+
+# course materials, indexes and exports (DATA_DIR, task Z12)
+/var/
+
+# Open course packs: the repository stores data/demo_courses/archives/*.zip; unpack with
+# python scripts/fetch_open_courses.py unpack
+/data/demo_courses/mit_*/
+/data/demo_courses/harvard_*/

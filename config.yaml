@@ -1,0 +1,158 @@
+# PACT (Privacy-Aware Course Tutor): runtime configuration (design: docs/System_Design_v3.md §9).
+# Secrets and machine-specific URLs live in .env (see .env.example), not here.
+
+pipeline: [privacy_filter, understand, learner_context, analyze_route, retrieve, route, web_search, generate, restore, verify, attach_check, record]
+post_response: [update_learner]
+
+verify:
+  checkers: [grounding, medical_safety, pii_leak, profile_leak]
+
+routing:
+  impl: semantic
+  threshold: 0.6
+  force_local_if_not_cloud_safe: true
+  stub_score: 0.0
+  show_progress: true
+  enabled_methods:
+  - lr
+  - svm
+  default_method: lr
+  embedding_model: sentence-transformers/all-MiniLM-L6-v2
+  model_dir: data/routing/models
+  local_files_only: true
+  uncertainty_margin: 0.08
+  evidence_required_threshold: 0.35
+  freshness_required_threshold: 0.35
+  ood_similarity_threshold: 0.25
+  relevance_model: cross-encoder/ms-marco-MiniLM-L6-v2
+  answerability_model: cross-encoder/qnli-electra-base
+  relevance_threshold: 0.6
+  answerability_threshold: 0.8
+  # V19: another router for the courses of one type ({course_type: router name}); empty: impl for all.
+  # Heads of one type: data/routing/models/<type>/ (python -m app.routing.train --course-type <type>).
+  by_course_type: {}
+
+rag:
+  impl: medical_hybrid                # BM25 + word/char TF-IDF, section-aware retrieval
+  k: 4
+  semantic_retrieval: true            # S14: sentence embeddings in course indexes for paraphrased questions
+  materials_dir: data/topics          # instructor uploads (admin dashboard), one folder per topic
+
+websearch:                        # task T13; docs/WEB_SEARCH.md
+  # off | openai (OpenAI web_search, default since the comparison of 2026-11-16) | api (Tavily-format API)
+  # | searxng (Compose profile); openai needs OPENAI_API_KEY, api TAVILY_API_KEY (searxng none); without it the search step fails
+  provider: openai
+  api_url: https://api.tavily.com/search
+  openai_url: https://api.openai.com/v1/responses
+  openai_model: gpt-6-luna         # searches and summarizes only; the course's cloud model writes the answer
+  openai_timeout_s: 30
+  searxng_url: http://searxng:8080
+  max_results: 3
+  max_chars: 1200                 # per result, after cleaning
+  timeout_s: 8
+  cache_hours: 24                 # results per query, per process (sanitized query and public pages only)
+  allowlist:                      # sites searched per course type (a site includes its subdomains)
+    biomedical_engineering: [nih.gov, fda.gov, medlineplus.gov, ieee.org, nist.gov, python.org, arxiv.org,
+                             semanticscholar.org]
+    medical_science: [medlineplus.gov, nih.gov, cdc.gov, who.int, semanticscholar.org, nature.com]
+    life_science: [nih.gov, ebi.ac.uk, nature.com, khanacademy.org, arxiv.org, semanticscholar.org]
+    ece: [ieee.org, nist.gov, python.org, developer.mozilla.org, en.cppreference.com, arxiv.org,
+          semanticscholar.org, stackoverflow.com]
+    computer_science: [python.org, developer.mozilla.org, en.cppreference.com, cs50.harvard.edu, arxiv.org,
+                       semanticscholar.org, stackoverflow.com]
+    general: [wikipedia.org]
+  searxng_engines:                # API-backed engines (scraped web engines get blocked; docs/WEB_SEARCH.md)
+    biomedical_engineering: [pubmed, arxiv, semantic scholar]
+    medical_science: [pubmed, semantic scholar]
+    life_science: [pubmed, semantic scholar, arxiv]
+    ece: [arxiv, semantic scholar, mdn, stackoverflow]
+    computer_science: [arxiv, semantic scholar, mdn, stackoverflow]
+    general: [wikipedia]
+privacy:
+  spacy_model: en_core_web_lg         # tests use en_core_web_sm
+  score_threshold: 0.5                # phone numbers need a context word ("phone", "call"): 0.4 -> 0.75
+  entities: [PERSON, EMAIL_ADDRESS, PHONE_NUMBER, STUDENT_ID, GRADE, HEALTH_DETAIL,
+             POSTAL_CODE, HEALTH_CARD, ID_NUMBER, DATE_OF_BIRTH, ADDRESS,   # E6 A5;
+             SECRET, INTERNAL_ADDRESS, REPO_URL]   # Z11: keys and tokens (every course), lab addresses and repos (ECE); age and sex are kept on purpose (they change medical answers, G1-95)
+  local_only_types: [HEALTH_DETAIL]   # any of these -> cloud_safe = false
+  health_detail_policy: generalize    # local_only | generalize: hypothetical rewrite for the cloud (approved by the professor, 20 Oct 2026)
+  # E6 v4: cloud exposure 15.8% -> 2.7%. The local model double-checks cloud-bound questions that may reveal
+  # health (a health topic, or a first-person wording the rules may not know, Z22d); on by default since Z22d.
+  # Fails closed: without a reachable local model such questions stay local. The test suite turns it off in
+  # tests/conftest.py (TEST_BASE) and turns it on in the tests of the check.
+  llm_check: true
+  # Beta: also keep local any question with a name/number AND a health topic (stricter, costs answer quality)
+  local_if_identified_health_topic: false
+  allow_list: [Abbas]                 # course staff names, never redacted (titles like Dr./Prof. are ignored)
+  log_raw_text: false                 # must stay false
+
+sessions:
+  store: database
+  history_turns: 6
+
+learner:
+  knowledge: course                   # course | bkt | rule. course = the layered model of guide 4.10 (course ability +
+                                      # KC-level BKT + prerequisites; simulated comparison in
+                                      # eval/learner-sim/results/course_model.md); fit its parameters on real answers
+  preference: simple                  # simple | ils (later)
+  weak_evidence: false                # off in the MVP; Beta turns it on after E1
+  levels: { basic_below: 0.40, advanced_above: 0.70, hysteresis: 0.05 }
+  recommender: { ready: 0.70, mastered: 0.90 }
+  bkt_defaults: { p_init: 0.20, learn: 0.10, slip: 0.10, guess: 0.25 }
+  bkt_by_level: {}                    # e.g. { advanced: { slip: 0.15 } } — tuned in E2 (Step 14)
+  weak_likelihood: { given_mastered: 0.30, given_not_mastered: 0.60 }
+  rule: { last_n: 5, weak_penalty: 0.05 }
+  course_model: { ability_gain: 0.3, ability_weight: 0.5 }   # the course model only
+  class_summary_min_group: 5
+  # v5 V1: false = instructors see class statistics only; visibility mode B (individual views after the
+  # student agrees) cannot be chosen and stored mode B reads as mode A. Switch on only if the client asks.
+  instructor_individual_view: false
+
+auth:
+  session_ttl_hours: 12
+  cookie_name: tutor_session
+  cookie_secure: false                # true behind HTTPS
+  min_password_length: 10
+  max_failed_logins: 5
+  lockout_minutes: 15
+
+api:
+  v1_enabled: true                  # false in production (docker-compose.prod.yml): API v1 is frozen
+
+llm:
+  # the deployment's vLLM (VLLM_BASE_URL, VLLM_KEY in .env); model = the name the server lists under /models
+  local: { model: "Qwen3.5-9B", temperature: 0.2, max_tokens: 2048, timeout_s: 120 }   # 2048: 1024 cut long answers (V22); 120: V13
+  understand: { model: "Qwen3.5-9B", timeout_s: 5 }
+  cloud: { timeout_s: 60, max_tokens: 8192, fallback_to_local: true, history_turns: 0 }   # reasoning tokens count
+
+limits:
+  settings:
+    poll_seconds: 5              # each process checks the system settings version this often (design 6.5)
+    apply_timeout_seconds: 120   # a component change not applied everywhere by then is rolled back
+  models:
+    max_concurrent: 8            # requests at the same time per model connection; 4 refused 7 of 96 at 32 students (V13)
+    queue_timeout_seconds: 60    # a request waiting longer for a slot gets "the model is busy"
+  accounts:
+    allowed_email_domains: [uottawa.ca, demo.invalid]  # roster import and activation; demo.invalid: demo accounts
+    invite_code_length: 10
+    invite_expiry_days: 120      # a course invitation code expires after this; rotate it to get a new one
+    join_attempts_per_hour: 20   # POST /api/v2/auth/join, per client address
+    login_failures_per_hour: 30  # failed logins per client address (v1 and v2); then 429 for the hour
+    max_roster_rows: 2000
+    max_roster_bytes: 1000000
+  content:
+    max_import_bytes: 5000000    # content ZIP (YAML seed layout) for POST .../content/import
+  courses:
+    export_retention_hours: 72   # how long an end-of-term export can be downloaded
+  usage:                         # per student and course; course settings can only lower them
+    questions_per_minute: 6
+    questions_per_day: 200
+    cloud_calls_per_day: 50
+
+content:
+  dir: content/topics
+  seed_status: draft                  # status of unreviewed seed items; active only for demos
+
+courses:
+  default:
+    topics: [high_blood_pressure, type2_diabetes, asthma, migraine, pneumonia]

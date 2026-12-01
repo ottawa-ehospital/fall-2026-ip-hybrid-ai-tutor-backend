@@ -1,0 +1,171 @@
+# PACT (Privacy-Aware Course Tutor): one command to run the whole system (task Z8; guide 4.2).
+#   docker compose up --build            -> http://localhost:8080  (local: plain HTTP)
+# The proxy image builds the frontend from its own repository, checked out next to this one
+# (../fall-2026-ip-hybrid-ai-tutor-frontend); set FRONTEND_DIR in .env if it lives elsewhere.
+# Production: SITE_ADDRESS=<domain>, HTTP_PORT=80, HTTPS_PORT=443 in .env, then
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+# (docker-compose.prod.yml sets the production values; docker-compose.override.yml is the local-development extra).
+#
+# The local model (vLLM) is deployed separately and reached by URL (VLLM_BASE_URL / model connections).
+# Settings come from .env (see .env.example); SECTION__FIELD variables override config.yaml values,
+# e.g. CONTENT__SEED_STATUS=active for a demo (docs/DATABASE.md).
+#
+# Networks: `public` (proxy, api, worker) and `internal` (internal: true; db, api, worker). The database is on
+# the internal network only, so it is not reachable from outside the stack; only the proxy publishes ports.
+#
+# Names: the project is `pact`, so containers, networks and volumes are pact-api-1, pact_db-data, ...,
+# whatever the folder is called; the images are pact-api (api and worker) and pact-proxy. Inside the stack the
+# database user and name stay `tutor`. A stack started under another project name keeps its data only with that
+# name: set COMPOSE_PROJECT_NAME in .env (scholarmind for a stack started between X9 and X9r, or the folder name,
+# for example hybrid-ai-tutor, for one started before X9); otherwise Compose creates new, empty pact_* volumes.
+
+name: pact
+
+x-app: &app
+  image: pact-api
+  build:
+    context: .
+    dockerfile: Dockerfile
+    args:
+      SPACY_MODEL: ${SPACY_MODEL:-en_core_web_lg}
+  env_file:
+    - path: .env
+      required: false
+  environment:
+    # the db service; the password is passed as PGPASSWORD, never inside the URL
+    DATABASE_URL: postgresql+psycopg://tutor@db:5432/tutor
+    PGPASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    # instructor uploads inside the named volume, whatever .env says
+    RAG__MATERIALS_DIR: /app/var/topics
+    # course materials, indexes and exports in the same volume (course-structure.md 7)
+    DATA_DIR: /app/var
+  depends_on:
+    db:
+      condition: service_healthy
+  volumes:
+    - tutor-data:/app/var
+  networks: [public, internal]
+  restart: unless-stopped
+
+services:
+  db:
+    # PostgreSQL (task Z3). The password comes from POSTGRES_PASSWORD in .env; the data lives in db-data.
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: tutor
+      POSTGRES_DB: tutor
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    networks: [internal]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tutor -d tutor"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  api:
+    <<: *app
+
+  worker:
+    # background jobs (index rebuilds, instructor AI, evaluations, usage reset) and the live settings switch
+    <<: *app
+    command: ["python", "-m", "app.worker"]
+    healthcheck:
+      test: ["CMD", "python", "-m", "app.worker", "--check"]
+      interval: 15s
+      timeout: 10s
+      start_period: 120s
+      retries: 3
+    depends_on:
+      db:
+        condition: service_healthy
+      api:
+        condition: service_healthy  # the api applies the database migrations first
+
+  proxy:
+    # Caddy: serves the frontend and forwards /api to the api service; HTTPS with a domain (deploy/Caddyfile)
+    image: pact-proxy
+    build:
+      context: .
+      dockerfile: deploy/proxy.Dockerfile
+      additional_contexts:
+        web: ${FRONTEND_DIR:-../fall-2026-ip-hybrid-ai-tutor-frontend}
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:-:80}
+    ports:
+      - "${HTTP_PORT:-${WEB_PORT:-8080}}:80"  # WEB_PORT: the name used before Z8
+      - "${HTTPS_PORT:-8443}:443"
+    volumes:
+      - caddy-data:/data  # certificates
+    networks: [public]
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # ---- monitoring (task Z13): `docker compose --profile monitoring up -d`; not started otherwise ----------
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    profiles: [monitoring]
+    command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.retention.time=30d"]
+    volumes:
+      - ./deploy/monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./deploy/monitoring/alerts.yml:/etc/prometheus/alerts.yml:ro
+      - ./deploy/monitoring/targets:/etc/prometheus/targets:ro
+      - prometheus-data:/prometheus
+    networks: [public]  # reaches api:8000 and the vLLM server; publishes no port
+    restart: unless-stopped
+
+  alertmanager:
+    image: prom/alertmanager:v0.27.0
+    profiles: [monitoring]
+    command: ["--config.file=/etc/alertmanager/alertmanager.yml"]
+    volumes:
+      - ./deploy/monitoring/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
+    networks: [public]
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:11.3.0
+    profiles: [monitoring]
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+    # refuses to start without GRAFANA_ADMIN_PASSWORD in .env (never the default admin password)
+    entrypoint: ["sh", "-c", "test -n \"$$GF_SECURITY_ADMIN_PASSWORD\" || { echo 'set GRAFANA_ADMIN_PASSWORD in .env'; exit 1; }; exec /run.sh"]
+    ports:
+      - "127.0.0.1:${GRAFANA_PORT:-3000}:3000"  # this host only: open it through an SSH tunnel
+    volumes:
+      - ./deploy/monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./deploy/monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    networks: [public]
+    depends_on: [prometheus]
+    restart: unless-stopped
+
+  # ---- web search (task T13): `docker compose --profile searxng up -d` with WEBSEARCH__PROVIDER=searxng --------
+  searxng:
+    # self-hosted metasearch (docs/WEB_SEARCH.md); only the api calls it, with queries from search_query()
+    image: searxng/searxng:2026.10.4-44b98e610
+    profiles: [searxng]
+    environment:
+      SEARXNG_SECRET: ${SEARXNG_SECRET:-}  # required by SearXNG: set it in .env (a long random string)
+    volumes:
+      - ./deploy/searxng/settings.yml:/etc/searxng/settings.yml:ro
+    networks: [public]  # needs the internet for its upstream search engines; publishes no port
+    restart: unless-stopped
+
+networks:
+  public: {}
+  internal:
+    internal: true
+
+volumes:
+  tutor-data:
+  db-data:
+  caddy-data:
+  prometheus-data:
+  grafana-data:

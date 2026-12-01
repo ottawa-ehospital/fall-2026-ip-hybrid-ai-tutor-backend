@@ -1,0 +1,3438 @@
+{
+  "k": 4,
+  "smoke": false,
+  "packs": {
+    "harvard_cs50x": {
+      "skipped_gold_refused": [],
+      "scoped": {
+        "concept": {
+          "n": 16,
+          "hit@1": 0.938,
+          "hit@4": 1.0,
+          "mrr": 0.969
+        },
+        "application": {
+          "n": 0,
+          "hit@1": null,
+          "hit@4": null,
+          "mrr": null
+        },
+        "logistics": {
+          "n": 16,
+          "hit@1": 0.375,
+          "hit@4": 0.562,
+          "mrr": 0.448
+        },
+        "all": {
+          "n": 32,
+          "hit@1": 0.656,
+          "hit@4": 0.781,
+          "mrr": 0.708
+        }
+      },
+      "course": {
+        "concept": {
+          "n": 16,
+          "hit@1": 0.812,
+          "hit@4": 0.938,
+          "mrr": 0.875
+        },
+        "application": {
+          "n": 0,
+          "hit@1": null,
+          "hit@4": null,
+          "mrr": null
+        },
+        "logistics": {
+          "n": 16,
+          "hit@1": 0.375,
+          "hit@4": 0.562,
+          "mrr": 0.448
+        },
+        "all": {
+          "n": 32,
+          "hit@1": 0.594,
+          "hit@4": 0.75,
+          "mrr": 0.661
+        }
+      },
+      "variants": {
+        "scoped": {
+          "misspelled": {
+            "n": 16,
+            "hit@1": 0.688,
+            "hit@4": 0.75,
+            "mrr": 0.708
+          },
+          "paraphrase": {
+            "n": 16,
+            "hit@1": 0.625,
+            "hit@4": 0.812,
+            "mrr": 0.708
+          }
+        },
+        "course": {
+          "misspelled": {
+            "n": 16,
+            "hit@1": 0.688,
+            "hit@4": 0.75,
+            "mrr": 0.708
+          },
+          "paraphrase": {
+            "n": 16,
+            "hit@1": 0.5,
+            "hit@4": 0.75,
+            "mrr": 0.615
+          }
+        }
+      },
+      "logistics_in_module": {
+        "n": 16,
+        "hit@1": 0.375,
+        "hit@4": 0.562,
+        "mrr": 0.448
+      },
+      "scoped_top_score": {
+        "answerable_median": 0.243,
+        "answerable_p10": 0.162,
+        "unanswerable_n": 0,
+        "unanswerable_mean": null,
+        "unanswerable_max": null,
+        "auc": null
+      },
+      "course_top_score": {
+        "answerable_median": 0.243,
+        "answerable_p10": 0.163,
+        "unanswerable_n": 0,
+        "unanswerable_mean": null,
+        "unanswerable_max": null,
+        "auc": null
+      }
+    },
+    "mit_6_002_circuits": {
+      "skipped_gold_refused": [],
+      "scoped": {
+        "concept": {
+          "n": 16,
+          "hit@1": 1.0,
+          "hit@4": 1.0,
+          "mrr": 1.0
+        },
+        "application": {
+          "n": 0,
+          "hit@1": null,
+          "hit@4": null,
+          "mrr": null
+        },
+        "logistics": {
+          "n": 16,
+          "hit@1": 0.75,
+          "hit@4": 0.875,
+          "mrr": 0.802
+        },
+        "all": {
+          "n": 32,
+          "hit@1": 0.875,
+          "hit@4": 0.938,
+          "mrr": 0.901
+        }
+      },
+      "course": {
+        "concept": {
+          "n": 16,
+          "hit@1": 0.438,
+          "hit@4": 0.938,
+          "mrr": 0.641
+        },
+        "application": {
+          "n": 0,
+          "hit@1": null,
+          "hit@4": null,
+          "mrr": null
+        },
+        "logistics": {
+          "n": 16,
+          "hit@1": 0.75,
+          "hit@4": 0.875,
+          "mrr": 0.802
+        },
+        "all": {
+          "n": 32,
+          "hit@1": 0.594,
+          "hit@4": 0.906,
+          "mrr": 0.721
+        }
+      },
+      "variants": {
+        "scoped": {
+          "misspelled": {
+            "n": 16,
+            "hit@1": 0.812,
+            "hit@4": 0.875,
+            "mrr": 0.844
+          },
+          "paraphrase": {
+            "n": 16,
+            "hit@1": 0.938,
+            "hit@4": 1.0,
+            "mrr": 0.958
+          }
+        },
+        "course": {
+          "misspelled": {
+            "n": 16,
+            "hit@1": 0.625,
+            "hit@4": 0.875,
+            "mrr": 0.75
+          },
+          "paraphrase": {
+            "n": 16,
+            "hit@1": 0.562,
+            "hit@4": 0.938,
+            "mrr": 0.693
+          }
+        }
+      },
+      "logistics_in_module": {
+        "n": 16,
+        "hit@1": 0.75,
+        "hit@4": 0.875,
+        "mrr": 0.802
+      },
+      "scoped_top_score": {
+        "answerable_median": 0.261,
+        "answerable_p10": 0.151,
+        "unanswerable_n": 0,
+        "unanswerable_mean": null,
+        "unanswerable_max": null,
+        "auc": null
+      },
+      "course_top_score": {
+        "answerable_median": 0.317,
+        "answerable_p10": 0.196,
+        "unanswerable_n": 0,
+        "unanswerable_mean": null,
+        "unanswerable_max": null,
+        "auc": null
+      }
+    }
+  },
+  "details": {
+    "harvard_cs50x": {
+      "index": "whole course",
+      "passages": 1467,
+      "refused_files": [],
+      "questions": [
+        {
+          "id": "cs50-p01a",
+          "type": "logistics",
+          "module_order": null,
+          "variant": "paraphrase",
+          "gold": [
+            "syllabus.md"
+          ],
+          "gold_refused": [],
+          "scoped": {
+            "files": [
+              "syllabus.md",
+              "assignments/final_project.md",
+              "assignments/pset_0.md",
+              "assignments/pset_1.md"
+            ],
+            "scores": [
+              0.243406,
+              0.239526,
+              0.231219,
+              0.231219
+            ],
+            "rank": 1,
+            "top_score": 0.243406
+          },
+          "course": {
+            "files": [
+              "syllabus.md",
+              "assignments/final_project.md",
+              "assignments/pset_0.md",
+              "assignments/pset_1.md"
+            ],
+            "scores": [
+              0.243406,
+              0.239526,
+              0.231219,
+              0.231219
+            ],
+            "rank": 1,
+            "top_score": 0.243406
+          },
+          "in_module": {
+            "files": [
+              "syllabus.md",
+              "assignments/final_project.md",
+              "assignments/pset_0.md",
+              "assignments/pset_1.md"
+            ],
+            "scores": [
+              0.243406,
+              0.239526,
+              0.231219,
+              0.231219
+            ],
+            "rank": 1,
+            "top_score": 0.243406
+          }
+        },
+        {
+          "id": "cs50-p01b",
+          "type": "logistics",
+          "module_order": null,
+          "variant": "misspelled",
+          "gold": [
+            "syllabus.md"
+          ],
+          "gold_refused": [],
+          "scoped": {
+            "files": [
+              "assignments/pset_0.md",
+              "assignments/pset_1.md",
+              "assignments/pset_2.md",
+              "assignments/pset_3.md"
+            ],
+            "scores": [
+              0.178887,
+              0.178887,
+              0.178887,
+              0.178887
+            ],
+            "rank": null,
+            "top_score": 0.178887
+          },
+          "course": {
+            "files": [
+              "assignments/pset_0.md",
+              "assignments/pset_1.md",
+              "assignments/pset_2.md",
+              "assignments/pset_3.md"
+            ],
+            "scores": [
+              0.178887,
+              0.178887,
+              0.178887,
+              0.178887
+            ],
+            "rank": null,
+            "top_score": 0.178887
+          },
+          "in_module": {
+            "files": [
+              "assignments/pset_0.md",
+              "assignments/pset_1.md",
+              "assignments/pset_2.md",
+              "assignments/pset_3.md"
+            ],
+            "scores": [
+              0.178887,
+              0.178887,
+              0.178887,
+              0.178887
+            ],
+            "rank": null,
+            "top_score": 0.178887
+          }
+        },
+        {
+          "id": "cs50-p02a",
+          "type": "logistics",
+          "module_order": null,
+          "variant": "paraphrase",
+          "gold": [
+            "syllabus.md"
+          ],
+          "gold_refused": [],
+          "scoped": {
+            "files": [
+              "assignments/pset_7.md",
+              "assignments/pset_7.md",
+              "assignments/pset_9.md",
+              "assignments/pset_5.md"
+            ],
+            "scores": [
+              0.226557,
+              0.222941,
+              0.214631,
+              0.192987
+            ],
+            "rank": null,
+            "top_score": 0.226557
+          },
+          "course": {
+            "files": [
+              "assignments/pset_7.md",
+              "assignments/pset_7.md",
+              "assignments/pset_9.md",
+              "assignments/pset_5.md"
+            ],
+            "scores": [
+              0.226557,
+              0.222941,
+              0.214631,
+              0.192987
+            ],
+            "rank": null,
+            "top_score": 0.226557
+          },
+          "in_module": {
+            "files": [
+              "assignments/pset_7.md",
+              "assignments/pset_7.md",
+              "assignments/pset_9.md",
+              "assignments/pset_5.md"
+            ],
+            "scores": [
+              0.226557,
+              0.222941,
+              0.214631,
+              0.192987
+            ],
+            "rank": null,
+            "top_score": 0.226557
+          }
+        },
+        {
+          "id": "cs50-p02b",
+          "type": "logistics",
+          "module_order": null,
+          "variant": "misspelled",
+          "gold": [
+            "syllabus.md"
+          ],
+          "gold_refused": [],
+          "scoped": {
+            "files": [
+              "assignments/pset_1.md",
+              "assignments/pset_1.md",
+              "assignments/pset_9.md",
+              "assignments/pset_4.md"
+            ],
+            "scores": [
+              0.206926,
+              0.205599,
+              0.149892,
+              0.141745
+            ],
+            "rank": null,
+            "top_score": 0.206926
+          },
+          "course": {
+            "files": [
+              "assignments/pset_1.md",
+              "assignments/pset_1.md",
+              "assignments/pset_9.md",
+              "assignments/pset_4.md"
+            ],
+            "scores": [
+              0.206926,
+              0.205599,
+              0.149892,
+              0.141745
+            ],
+            "rank": null,
+            "top_score": 0.206926
+          },
+          "in_module": {
+            "files": [
+              "assignments/pset_1.md",
+              "assignments/pset_1.md",
+              "assignments/pset_9.md",
+              "assignments/pset_4.md"
+            ],
+            "scores": [
+              0.206926,
+              0.205599,
+              0.149892,
+              0.141745
+            ],
+            "rank": null,
+            "top_score": 0.206926
+          }
+        },
+        {
+          "id": "cs50-p03a",
+          "type": "logistics",
+          "module_order": null,
+          "variant": "paraphrase",
+          "gold": [
+            "syllabus.md"
+          ],
+          "gold_refused": [],
+          "scoped": {
+            "files": [
+              "assignments/final_project.md",
+              "syllabus.md",
+              "assignments/pset_2.md",
+              "assignments/final_project.md"
+            ],
+            "scores": [
+              0.485822,
+              0.423489,
+              0.261506,
+              0.252235
+            ],
+            "rank": 2,
+            "top_score": 0.485822
+          },
+          "course": {
+            "files": [
+              "assignments/final_project.md",
+              "syllabus.md",
+              "assignments/pset_2.md",
+              "assignments/final_project.md"
+            ],
+            "scores": [
+              0.485822,
+              0.423489,
+              0.261506,
+              0.252235
+            ],
+            "rank": 2,
+            "top_score": 0.485822
+          },
+          "in_module": {
+            "files": [
+              "assignments/final_project.md",
+              "syllabus.md",
+              "assignments/pset_2.md",
+              "assignments/final_project.md"
+            ],
+            "scores": [
+              0.485822,
+              0.423489,
+              0.261506,
+              0.252235
+            ],
+            "rank": 2,
+            "top_score": 0.485822
+          }
+        },
+        {
+          "id": "cs50-p03b",
+          "type": "logistics",
+          "module_order": null,
+          "variant": "misspelled",
+          "gold": [
+            "syllabus.md"
+          ],
+          "gold_refused": [],
+          "scoped": {
+            "files": [
+              "assignments/final_project.md",
+              "assignments/pset_2.md",
+              "syllabus.md",
+              "assignments/pset_6.md"
+            ],
+            "scores": [
+              0.295714,
+              0.287452,
+              0.262347,
+              0.240993
+            ],
+            "rank": 3,
+            "top_score": 0.295714
+          },
+          "course": {
+            "files": [
+              "assignments/final_project.md",
+              "assignments/pset_2.md",
+              "syllabus.md",
+              "assignments/pset_6.md"
+            ],
+            "scores": [
+              0.295714,
+              0.287452,
+              0.262347,
+              0.240993
+            ],
+            "rank": 3,
+            "top_score": 0.295714
+          },
+          "in_module": {
+            "files": [
+              "assignments/final_project.md",
+              "assignments/pset_2.md",
+              "syllabus.md",
+              "assignments/pset_6.md"
+            ],
+            "scores": [
+              0.295714,
+              0.287452,
+              0.262347,
+              0.240993
+            ],
+            "rank": 3,
+            "top_score": 0.295714
+          }
+        },
+        {
+          "id": "cs50-p04a",
+          "type": "logistics",
+          "module_order": null,
+          "variant": "paraphrase",
+          "gold": [
+            "syllabus.md"
+          ],
+          "gold_refused": [],
+          "scoped": {
+            "files": [
+              "assignments/pset_2.md",
+              "assignments/pset_2.md",
+              "syllabus.md",
+              "assignments/pset_6.md"
+            ],
+            "scores": [
+              0.351568,
+              0.234438,
+              0.208708,
+              0.188242
+            ],
+            "rank": 3,
+            "top_score": 0.351568
+          },
+          "course": {
+            "files": [
+              "assignments/pset_2.md",
+              "assignments/pset_2.md",
+              "syllabus.md",
+              "assignments/pset_6.md"
+            ],
+            "scores": [
+              0.351568,
+              0.234438,
+              0.208708,
+              0.188242
+            ],
+            "rank": 3,
+            "top_score": 0.351568
+          },
+          "in_module": {
+            "files": [
+              "assignments/pset_2.md",
+              "assignments/pset_2.md",
+              "syllabus.md",
+              "assignments/pset_6.md"
+            ],
+            "scores": [
+              0.351568,
+              0.234438,
+              0.208708,
+              0.188242
+            ],
+            "rank": 3,
+            "top_score": 0.351568
+          }
+        },
+        {
+          "id": "cs50-p04b",
+          "type": "logistics",
+          "module_order": null,
+          "variant": "misspelled",
+          "gold": [
+            "syllabus.md"
+          ],
+          "gold_refused": [],
+          "scoped": {
+            "files": [
+              "assignments/pset_2.md",
+              "assignments/pset_2.md",
+              "modules/03_week_2_arrays.md",
+              "assignments/pset_2.md"
+            ],
+            "scores": [
+              0.178826,
+              0.171423,
+              0.171075,
+              0.147604
+            ],
+            "rank": null,
+            "top_score": 0.178826
+          },
+          "course": {
+            "files": [
+              "assignments/pset_2.md",
+              "assignments/pset_2.md",
+              "modules/03_week_2_arrays.md",
+              "assignments/pset_2.md"
+            ],
+            "scores": [
+              0.178826,
+              0.171423,
+              0.171075,
+              0.147604
+            ],
+            "rank": null,
+            "top_score": 0.178826
+          },
+          "in_module": {
+            "files": [
+              "assignments/pset_2.md",
+              "assignments/pset_2.md",
+              "assignments/pset_2.md",
+              "assignments/pset_9.md"
+            ],
+            "scores": [
+              0.178826,
+              0.171423,
+              0.147604,
+              0.145397
+            ],
+            "rank": null,
+            "top_score": 0.178826
+          }
+        },
+        {
+          "id": "cs50-p05a",
+          "type": "logistics",
+          "module_order": null,
+          "variant": "paraphrase",
+          "gold": [
+            "syllabus.md"
+          ],
+          "gold_refused": [],
+          "scoped": {
+            "files": [
+              "assignments/pset_9.md",
+              "assignments/pset_9.md",
+              "assignments/pset_2.md",
+              "assignments/pset_6.md"
+            ],
+            "scores": [
+              0.365177,
+              0.341701,
+              0.323172,
+              0.296435
+            ],
+            "rank": null,
+            "top_score": 0.365177
+          },
+          "course": {
+            "files": [
+              "assignments/pset_9.md",
+              "assignments/pset_9.md",
+              "assignments/pset_2.md",
+              "assignments/pset_6.md"
+            ],
+            "scores": [
+              0.365177,
+              0.341701,
+              0.323172,
+              0.296435
+            ],
+            "rank": null,
+            "top_score": 0.365177
+          },
+          "in_module": {
+            "files": [
+              "assignments/pset_9.md",
+              "assignments/pset_9.md",
+              "assignments/pset_2.md",
+              "assignments/pset_6.md"
+            ],
+            "scores": [
+              0.365177,
+              0.341701,
+              0.323172,
+              0.296435
+            ],
+            "rank": null,
+            "top_score": 0.365177
+          }
+        },
+        {
+          "id": "cs50-p05b",
+          "type": "logistics",
+          "module_order": null,
+          "variant": "misspelled",
+          "gold": [
+            "syllabus.md"
+          ],
+          "gold_refused": [],
+          "scoped": {
+            "files": [
+              "assignments/pset_1.md",
+              "assignments/pset_2.md",
+              "assignments/pset_3.md",
+              "assignments/pset_1.md"
+            ],
+            "scores": [
+              0.307192,
+              0.29361,
+              0.263545,
+              0.261905
+            ],
+            "rank": null,
+            "top_score": 0.307192
+          },
+          "course": {
+            "files": [
+              "assignments/pset_1.md",
+              "assignments/pset_2.md",
+              "assignments/pset_3.md",
+              "assignments/pset_1.md"
+            ],
+            "scores": [
+              0.307192,
+              0.29361,
+              0.263545,
+              0.261905
+            ],
+            "rank": null,
+            "top_score": 0.307192
+          },
+          "in_module": {
+            "files": [
+              "assignments/pset_1.md",
+              "assignments/pset_2.md",
+              "assignments/pset_3.md",
+              "assignments/pset_1.md"
+            ],
+            "scores": [
+              0.307192,
+              0.29361,
+              0.263545,
+              0.261905
+            ],
+            "rank": null,
+            "top_score": 0.307192
+          }
+        },
+        {
+          "id": "cs50-p06a",
+          "type": "logistics",
+          "module_order": null,
+          "variant": "paraphrase",
+          "gold": [
+            "assignments/final_project.md",
+            "syllabus.md"
+          ],
+          "gold_refused": [],
+          "scoped": {
+            "files": [
+              "assignments/final_project.md",
+              "syllabus.md",
+              "assignments/final_project.md",
+              "assignments/final_project.md"
+            ],
+            "scores": [
+              0.390254,
+              0.390254,
+              0.206825,
+              0.20322
+            ],
+            "rank": 1,
+            "top_score": 0.390254
+          },
+          "course": {
+            "files": [
+              "assignments/final_project.md",
+              "syllabus.md",
+              "assignments/final_project.md",
+              "assignments/final_project.md"
+            ],
+            "scores": [
+              0.390254,
+              0.390254,
+              0.206825,
+              0.20322
+            ],
+            "rank": 1,
+            "top_score": 0.390254
+          },
+          "in_module": {
+            "files": [
+              "assignments/final_project.md",
+              "syllabus.md",
+              "assignments/final_project.md",
+              "assignments/final_project.md"
+            ],
+            "scores": [
+              0.390254,
+              0.390254,
+              0.206825,
+              0.20322
+            ],
+            "rank": 1,
+            "top_score": 0.390254
+          }
+        },
+        {
+          "id": "cs50-p06b",
+          "type": "logistics",
+          "module_order": null,
+          "variant": "misspelled",
+          "gold": [
+            "assignments/final_project.md",
+            "syllabus.md"
+          ],
+          "gold_refused": [],
+          "scoped": {
+            "files": [
+              "assignments/final_project.md",
+              "syllabus.md",
+              "assignments/final_project.md",
+              "syllabus.md"
+            ],
+            "scores": [
+              0.332058,
+              0.332058,
+              0.266741,
+              0.266741
+            ],
+            "rank": 1,
+            "top_score": 0.332058
+          },
+          "course": {
+            "files": [
+              "assignments/final_project.md",
+              "syllabus.md",
+              "assignments/final_project.md",
+              "syllabus.md"
+            ],
+            "scores": [
+              0.332058,
+              0.332058,
+              0.266741,
+              0.266741
+            ],
+            "rank": 1,
+            "top_score": 0.332058
+          },
+          "in_module": {
+            "files": [
+              "assignments/final_project.md",
+              "syllabus.md",
+              "assignments/final_project.md",
+              "syllabus.md"
+            ],
+            "scores": [
+              0.332058,
+              0.332058,
+              0.266741,
+              0.266741
+            ],
+            "rank": 1,
+            "top_score": 0.332058
+          }
+        },
+        {
+          "id": "cs50-p07a",
+          "type": "logistics",
+          "module_order": null,
+          "variant": "paraphrase",
+          "gold": [
+            "syllabus.md"
+          ],
+          "gold_refused": [],
+          "scoped": {
+            "files": [
+              "assignments/pset_5.md",
+              "assignments/pset_6.md",
+              "assignments/pset_4.md",
+              "assignments/pset_6.md"
+            ],
+            "scores": [
+              0.118311,
+              0.118261,
+              0.117084,
+              0.115903
+            ],
+            "rank": null,
+            "top_score": 0.118311
+          },
+          "course": {
+            "files": [
+              "assignments/pset_5.md",
+              "assignments/pset_6.md",
+              "assignments/pset_4.md",
+              "assignments/pset_6.md"
+            ],
+            "scores": [
+              0.118311,
+              0.118261,
+              0.117084,
+              0.115903
+            ],
+            "rank": null,
+            "top_score": 0.118311
+          },
+          "in_module": {
+            "files": [
+              "assignments/pset_5.md",
+              "assignments/pset_6.md",
+              "assignments/pset_4.md",
+              "assignments/pset_6.md"
+            ],
+            "scores": [
+              0.118311,
+              0.118261,
+              0.117084,
+              0.115903
+            ],
+            "rank": null,
+            "top_score": 0.118311
+          }
+        },
+        {
+          "id": "cs50-p07b",
+          "type": "logistics",
+          "module_order": null,
+          "variant": "misspelled",
+          "gold": [
+            "syllabus.md"
+          ],
+          "gold_refused": [],
+          "scoped": {
+            "files": [
+              "syllabus.md",
+              "modules/07_week_6_python.md",
+              "modules/02_week_1_c.md",
+              "syllabus.md"
+            ],
+            "scores": [
+              0.265756,
+              0.142542,
+              0.126814,
+              0.125454
+            ],
+            "rank": 1,
+            "top_score": 0.265756
+          },
+          "course": {
+            "files": [
+              "syllabus.md",
+              "modules/07_week_6_python.md",
+              "modules/02_week_1_c.md",
+              "syllabus.md"
+            ],
+            "scores": [
+              0.265756,
+              0.142542,
+              0.126814,
+              0.125454
+            ],
+            "rank": 1,
+            "top_score": 0.265756
+          },
+          "in_module": {
+            "files": [
+              "syllabus.md",
+              "syllabus.md",
+              "assignments/pset_2.md",
+              "assignments/pset_7.md"
+            ],
+            "scores": [
+              0.265756,
+              0.125454,
+              0.096013,
+              0.093215
+            ],
+            "rank": 1,
+            "top_score": 0.265756
+          }
+        },
+        {
+          "id": "cs50-p08a",
+          "type": "logistics",
+          "module_order": null,
+          "variant": "paraphrase",
+          "gold": [
+            "syllabus.md"
+          ],
+          "gold_refused": [],
+          "scoped": {
+            "files": [
+              "syllabus.md",
+              "syllabus.md",
+              "syllabus.md",
+              "assignments/pset_8.md"
+            ],
+            "scores": [
+              0.434187,
+              0.41071,
+              0.377179,
+              0.350401
+            ],
+            "rank": 1,
+            "top_score": 0.434187
+          },
+          "course": {
+            "files": [
+              "syllabus.md",
+              "syllabus.md",
+              "syllabus.md",
+              "assignments/pset_8.md"
+            ],
+            "scores": [
+              0.434187,
+              0.41071,
+              0.377179,
+              0.350401
+            ],
+            "rank": 1,
+            "top_score": 0.434187
+          },
+          "in_module": {
+            "files": [
+              "syllabus.md",
+              "syllabus.md",
+              "syllabus.md",
+              "assignments/pset_8.md"
+            ],
+            "scores": [
+              0.434187,
+              0.41071,
+              0.377179,
+              0.350401
+            ],
+            "rank": 1,
+            "top_score": 0.434187
+          }
+        },
+        {
+          "id": "cs50-p08b",
+          "type": "logistics",
+          "module_order": null,
+          "variant": "misspelled",
+          "gold": [
+            "syllabus.md"
+          ],
+          "gold_refused": [],
+          "scoped": {
+            "files": [
+              "syllabus.md",
+              "assignments/pset_1.md",
+              "assignments/pset_1.md",
+              "assignments/pset_3.md"
+            ],
+            "scores": [
+              0.460069,
+              0.348582,
+              0.344138,
+              0.344001
+            ],
+            "rank": 1,
+            "top_score": 0.460069
+          },
+          "course": {
+            "files": [
+              "syllabus.md",
+              "assignments/pset_1.md",
+              "assignments/pset_1.md",
+              "assignments/pset_3.md"
+            ],
+            "scores": [
+              0.460069,
+              0.348582,
+              0.344138,
+              0.344001
+            ],
+            "rank": 1,
+            "top_score": 0.460069
+          },
+          "in_module": {
+            "files": [
+              "syllabus.md",
+              "assignments/pset_1.md",
+              "assignments/pset_1.md",
+              "assignments/pset_3.md"
+            ],
+            "scores": [
+              0.460069,
+              0.348582,
+              0.344138,
+              0.344001
+            ],
+            "rank": 1,
+            "top_score": 0.460069
+          }
+        },
+        {
+          "id": "cs50-p09a",
+          "type": "concept",
+          "module_order": 4,
+          "variant": "paraphrase",
+          "gold": [
+            "modules/04_week_3_algorithms.md"
+          ],
+          "gold_refused": [],
+          "scoped": {
+            "files": [
+              "modules/04_week_3_algorithms.md",
+              "modules/04_week_3_algorithms.md",
+              "modules/04_week_3_algorithms.md",
+              "modules/04_week_3_algorithms.md"
+            ],
+            "scores": [
+              0.285254,
+              0.162594,
+              0.132468,
+              0.130244
+            ],
+            "rank": 1,
+            "top_score": 0.285254
+          },
+          "course": {
+            "files": [
+              "modules/04_week_3_algorithms.md",
+              "modules/06_week_5_data_structures.md",
+              "modules/04_week_3_algorithms.md",
+              "assignments/pset_3.md"
+            ],
+            "scores": [
+              0.285254,
+              0.184282,
+              0.162594,
+              0.152389
+            ],
+            "rank": 1,
+            "top_score": 0.285254
+          }
+        },
+        {
+          "id": "cs50-p09b",
+          "type": "concept",
+          "module_order": 4,
+          "variant": "misspelled",
+          "gold": [
+            "modules/04_week_3_algorithms.md"
+          ],
+          "gold_refused": [],
+          "scoped": {
+            "files": [
+              "modules/04_week_3_algorithms.md",
+              "modules/04_week_3_algorithms.md",
+              "modules/04_week_3_algorithms.md",
+              "modules/04_week_3_algorithms.md"
+            ],
+            "scores": [
+              0.226064,
+              0.223581,
+              0.195123,
+              0.171809
+            ],
+            "rank": 1,
+            "top_score": 0.226064
+          },
+          "course": {
+            "files": [
+              "modules/04_week_3_algorithms.md",
+              "modules/04_week_3_algorithms.md",
+              "modules/06_week_5_data_structures.md",
+              "modules/04_week_3_algorithms.md"
+            ],
+            "scores": [
+              0.226064,
+              0.223581,
+              0.198259,
+              0.195123
+            ],
+            "rank": 1,
+            "top_score": 0.226064
+          }
+        },
+        {
+          "id": "cs50-p10a",
+          "type": "concept",
+          "module_order": 6,
+          "variant": "paraphrase",
+          "gold": [
+            "modules/06_week_5_data_structures.md"
+          ],
+          "gold_refused": [],
+          "scoped": {
+            "files": [
+              "modules/06_week_5_data_structures.md",
+              "modules/06_week_5_data_structures.md",
+              "modules/06_week_5_data_structures.md",
+              "modules/06_week_5_data_structures.md"
+            ],
+            "scores": [
+              0.168412,
+              0.167503,
+              0.165454,
+              0.161517
+            ],
+            "rank": 1,
+            "top_score": 0.168412
+          },
+          "course": {
+            "files": [
+              "modules/06_week_5_data_structures.md",
+              "modules/06_week_5_data_structures.md",
+              "modules/06_week_5_data_structures.md",
+              "modules/06_week_5_data_structures.md"
+            ],
+            "scores": [
+              0.168412,
+              0.167503,
+              0.165454,
+              0.161517
+            ],
+            "rank": 1,
+            "top_score": 0.168412
+          }
+        },
+        {
+          "id": "cs50-p10b",
+          "type": "concept",
+          "module_order": 6,
+          "variant": "misspelled",
+          "gold": [
+            "modules/06_week_5_data_structures.md"
+          ],
+          "gold_refused": [],
+          "scoped": {
+            "files": [
+              "modules/06_week_5_data_structures.md",
+              "modules/06_week_5_data_structures.md",
+              "modules/06_week_5_data_structures.md",
+              "modules/06_week_5_data_structures.md"
+            ],
+            "scores": [
+              0.186876,
+              0.168793,
+              0.163917,
+              0.161995
+            ],
+            "rank": 1,
+            "top_score": 0.186876
+          },
+          "course": {
+            "files": [
+              "modules/06_week_5_data_structures.md",
+              "modules/06_week_5_data_structures.md",
+              "modules/06_week_5_data_structures.md",
+              "modules/06_week_5_data_structures.md"
+            ],
+            "scores": [
+              0.186876,
+              0.168793,
+              0.163917,
+              0.161995
+            ],
+            "rank": 1,
+            "top_score": 0.186876
+          }
+        },
+        {
+          "id": "cs50-p11a",
+          "type": "concept",
+          "module_order": 8,
+          "variant": "paraphrase",
+          "gold": [
+            "modules/08_week_7_sql.md"
+          ],
+          "gold_refused": [],
+          "scoped": {
+            "files": [
+              "modules/08_week_7_sql.md",
+              "modules/08_week_7_sql.md",
+              "modules/08_week_7_sql.md",
+              "modules/08_week_7_sql.md"
+            ],
+            "scores": [
+              0.154033,
+              0.097813,
+              0.095351,
+              0.092004
+            ],
+            "rank": 1,
+            "top_score": 0.154033
+          },
+          "course": {
+            "files": [
+              "modules/08_week_7_sql.md",
+              "modules/08_week_7_sql.md",
+              "modules/08_week_7_sql.md",
+              "modules/08_week_7_sql.md"
+            ],
+            "scores": [
+              0.154033,
+              0.097813,
+              0.095351,
+              0.092004
+            ],
+            "rank": 1,
+            "top_score": 0.154033
+          }
+        },
+        {
+          "id": "cs50-p11b",
+          "type": "concept",
+          "module_order": 8,
+          "variant": "misspelled",
+          "gold": [
+            "modules/08_week_7_sql.md"
+          ],
+          "gold_refused": [],
+          "scoped": {
+            "files": [
+              "modules/08_week_7_sql.md",
+              "modules/08_week_7_sql.md",
+              "modules/08_week_7_sql.md",
+              "modules/08_week_7_sql.md"
+            ],
+            "scores": [
+              0.284993,
+              0.27271,
+              0.210196,
+              0.205989
+            ],
+            "rank": 1,
+            "top_score": 0.284993
+          },
+          "course": {
+            "files": [
+              "modules/08_week_7_sql.md",
+              "modules/08_week_7_sql.md",
+              "modules/08_week_7_sql.md",
+              "modules/08_week_7_sql.md"
+            ],
+            "scores": [
+              0.284993,
+              0.27271,
+              0.210196,
+              0.205989
+            ],
+            "rank": 1,
+            "top_score": 0.284993
+          }
+        },
+        {
+          "id": "cs50-p12a",
+          "type": "concept",
+          "module_order": 5,
+          "variant": "paraphrase",
+          "gold": [
+            "modules/05_week_4_memory.md"
+          ],
+          "gold_refused": [],
+          "scoped": {
+            "files": [
+              "modules/05_week_4_memory.md",
+              "modules/05_week_4_memory.md",
+              "modules/05_week_4_memory.md",
+              "modules/05_week_4_memory.md"
+            ],
+            "scores": [
+              0.172103,
+              0.161728,
+              0.156289,
+              0.138024
+            ],
+            "rank": 1,
+            "top_score": 0.172103
+          },
+          "course": {
+            "files": [
+              "modules/06_week_5_data_structures.md",
+              "modules/05_week_4_memory.md",
+              "modules/06_week_5_data_structures.md",
+              "modules/05_week_4_memory.md"
+            ],
+            "scores": [
+              0.203813,
+              0.172103,
+              0.169489,
+              0.161728
+            ],
+            "rank": 2,
+            "top_score": 0.203813
+          }
+        },
+        {
+          "id": "cs50-p12b",
+          "type": "concept",
+          "module_order": 5,
+          "variant": "misspelled",
+          "gold": [
+            "modules/05_week_4_memory.md"
+          ],
+          "gold_refused": [],
+          "scoped": {
+            "files": [
+              "modules/05_week_4_memory.md",
+              "modules/05_week_4_memory.md",
+              "modules/05_week_4_memory.md",
+              "modules/05_week_4_memory.md"
+            ],
+            "scores": [
+              0.169176,
+              0.163589,
+              0.151601,
+              0.144178
+            ],
+            "rank": 1,
+            "top_score": 0.169176
+          },
+          "course": {
+            "files": [
+              "modules/05_week_4_memory.md",
+              "modules/05_week_4_memory.md",
+              "modules/06_week_5_data_structures.md",
+              "modules/05_week_4_memory.md"
+            ],
+            "scores": [
+              0.169176,
+              0.163589,
+              0.158881,
+              0.151601
+            ],
+            "rank": 1,
+            "top_score": 0.169176
+          }
+        },
+        {
+          "id": "cs50-p13a",
+          "type": "concept",
+          "module_order": 6,
+          "variant": "paraphrase",
+          "gold": [
+            "modules/06_week_5_data_structures.md"
+          ],
+          "gold_refused": [],
+          "scoped": {
+            "files": [
+              "assignments/pset_6.md",
+              "modules/06_week_5_data_structures.md",
+              "assignments/pset_2.md",
+              "modules/06_week_5_data_structures.md"
+            ],
+            "scores": [
+              0.06463,
+              0.06432,
+              0.058571,
+              0.054894
+            ],
+            "rank": 2,
+            "top_score": 0.06463
+          },
+          "course": {
+            "files": [
+              "modules/08_week_7_sql.md",
+              "modules/08_week_7_sql.md",
+              "assignments/pset_6.md",
+              "assignments/pset_2.md"
+            ],
+            "scores": [
+              0.109186,
+              0.108534,
+              0.094007,
+              0.085194
+            ],
+            "rank": null,
+            "top_score": 0.109186
+          }
+        },
+        {
+          "id": "cs50-p13b",
+          "type": "concept",
+          "module_order": 6,
+          "variant": "misspelled",
+          "gold": [
+            "modules/06_week_5_data_structures.md"
+          ],
+          "gold_refused": [],
+          "scoped": {
+            "files": [
+              "modules/06_week_5_data_structures.md",
+              "modules/06_week_5_data_structures.md",
+              "modules/06_week_5_data_structures.md",
+              "assignments/pset_5.md"
+            ],
+            "scores": [
+              0.241933,
+              0.099904,
+              0.064921,
+              0.062932
+            ],
+            "rank": 1,
+            "top_score": 0.241933
+          },
+          "course": {
+            "files": [
+              "modules/06_week_5_data_structures.md",
+              "modules/06_week_5_data_structures.md",
+              "modules/08_week_7_sql.md",
+              "assignments/pset_5.md"
+            ],
+            "scores": [
+              0.241933,
+              0.099904,
+              0.096117,
+              0.091537
+            ],
+            "rank": 1,
+            "top_score": 0.241933
+          }
+        },
+        {
+          "id": "cs50-p14a",
+          "type": "concept",
+          "module_order": 9,
+          "variant": "paraphrase",
+          "gold": [
+            "modules/09_week_8_html_css_javascript.md"
+          ],
+          "gold_refused": [],
+          "scoped": {
+            "files": [
+              "modules/09_week_8_html_css_javascript.md",
+              "modules/09_week_8_html_css_javascript.md",
+              "modules/09_week_8_html_css_javascript.md",
+              "modules/09_week_8_html_css_javascript.md"
+            ],
+            "scores": [
+              0.299843,
+              0.256903,
+              0.156124,
+              0.129153
+            ],
+            "rank": 1,
+            "top_score": 0.299843
+          },
+          "course": {
+            "files": [
+              "modules/09_week_8_html_css_javascript.md",
+              "modules/09_week_8_html_css_javascript.md",
+              "modules/10_week_9_flask.md",
+              "modules/10_week_9_flask.md"
+            ],
+            "scores": [
+              0.299843,
+              0.256903,
+              0.169192,
+              0.164746
+            ],
+            "rank": 1,
+            "top_score": 0.299843
+          }
+        },
+        {
+          "id": "cs50-p14b",
+          "type": "concept",
+          "module_order": 9,
+          "variant": "misspelled",
+          "gold": [
+            "modules/09_week_8_html_css_javascript.md"
+          ],
+          "gold_refused": [],
+          "scoped": {
+            "files": [
+              "modules/09_week_8_html_css_javascript.md",
+              "modules/09_week_8_html_css_javascript.md",
+              "modules/09_week_8_html_css_javascript.md",
+              "modules/09_week_8_html_css_javascript.md"
+            ],
+            "scores": [
+              0.266817,
+              0.186574,
+              0.12513,
+              0.05006
+            ],
+            "rank": 1,
+            "top_score": 0.266817
+          },
+          "course": {
+            "files": [
+              "modules/09_week_8_html_css_javascript.md",
+              "modules/09_week_8_html_css_javascript.md",
+              "modules/09_week_8_html_css_javascript.md",
+              "modules/01_week_0_scratch.md"
+            ],
+            "scores": [
+              0.266817,
+              0.186574,
+              0.12513,
+              0.101497
+            ],
+            "rank": 1,
+            "top_score": 0.266817
+          }
+        },
+        {
+          "id": "cs50-p15a",
+          "type": "concept",
+          "module_order": 10,
+          "variant": "paraphrase",
+          "gold": [
+            "modules/10_week_9_flask.md"
+          ],
+          "gold_refused": [],
+          "scoped": {
+            "files": [
+              "modules/10_week_9_flask.md",
+              "modules/10_week_9_flask.md",
+              "modules/10_week_9_flask.md",
+              "modules/10_week_9_flask.md"
+            ],
+            "scores": [
+              0.260071,
+              0.251574,
+              0.251574,
+              0.197257
+            ],
+            "rank": 1,
+            "top_score": 0.260071
+          },
+          "course": {
+            "files": [
+              "modules/10_week_9_flask.md",
+              "modules/10_week_9_flask.md",
+              "modules/10_week_9_flask.md",
+              "modules/10_week_9_flask.md"
+            ],
+            "scores": [
+              0.260071,
+              0.251574,
+              0.251574,
+              0.197257
+            ],
+            "rank": 1,
+            "top_score": 0.260071
+          }
+        },
+        {
+          "id": "cs50-p15b",
+          "type": "concept",
+          "module_order": 10,
+          "variant": "misspelled",
+          "gold": [
+            "modules/10_week_9_flask.md"
+          ],
+          "gold_refused": [],
+          "scoped": {
+            "files": [
+              "modules/10_week_9_flask.md",
+              "modules/10_week_9_flask.md",
+              "modules/10_week_9_flask.md",
+              "modules/10_week_9_flask.md"
+            ],
+            "scores": [
+              0.185191,
+              0.173971,
+              0.161718,
+              0.155042
+            ],
+            "rank": 1,
+            "top_score": 0.185191
+          },
+          "course": {
+            "files": [
+              "modules/10_week_9_flask.md",
+              "modules/10_week_9_flask.md",
+              "modules/10_week_9_flask.md",
+              "modules/10_week_9_flask.md"
+            ],
+            "scores": [
+              0.185191,
+              0.173971,
+              0.161718,
+              0.155042
+            ],
+            "rank": 1,
+            "top_score": 0.185191
+          }
+        },
+        {
+          "id": "cs50-p16a",
+          "type": "concept",
+          "module_order": 5,
+          "variant": "paraphrase",
+          "gold": [
+            "modules/05_week_4_memory.md"
+          ],
+          "gold_refused": [],
+          "scoped": {
+            "files": [
+              "modules/05_week_4_memory.md",
+              "assignments/pset_4.md",
+              "assignments/pset_4.md",
+              "modules/05_week_4_memory.md"
+            ],
+            "scores": [
+              0.161847,
+              0.089192,
+              0.089192,
+              0.085026
+            ],
+            "rank": 1,
+            "top_score": 0.161847
+          },
+          "course": {
+            "files": [
+              "modules/01_week_0_scratch.md",
+              "modules/05_week_4_memory.md",
+              "modules/01_week_0_scratch.md",
+              "assignments/pset_4.md"
+            ],
+            "scores": [
+              0.163439,
+              0.161847,
+              0.148457,
+              0.129733
+            ],
+            "rank": 2,
+            "top_score": 0.163439
+          }
+        },
+        {
+          "id": "cs50-p16b",
+          "type": "concept",
+          "module_order": 5,
+          "variant": "misspelled",
+          "gold": [
+            "modules/05_week_4_memory.md"
+          ],
+          "gold_refused": [],
+          "scoped": {
+            "files": [
+              "modules/05_week_4_memory.md",
+              "modules/05_week_4_memory.md",
+              "modules/05_week_4_memory.md",
+              "modules/05_week_4_memory.md"
+            ],
+            "scores": [
+              0.243554,
+              0.171829,
+              0.119291,
+              0.092757
+            ],
+            "rank": 1,
+            "top_score": 0.243554
+          },
+          "course": {
+            "files": [
+              "modules/05_week_4_memory.md",
+              "modules/05_week_4_memory.md",
+              "modules/05_week_4_memory.md",
+              "assignments/pset_4.md"
+            ],
+            "scores": [
+              0.243554,
+              0.171829,
+              0.119291,
+              0.103968
+            ],
+            "rank": 1,
+            "top_score": 0.243554
+          }
+        }
+      ]
+    },
+    "mit_6_002_circuits": {
+      "index": "whole course",
+      "passages": 1217,
+      "refused_files": [],
+      "questions": [
+        {
+          "id": "circ-p01a",
+          "type": "logistics",
+          "module_order": null,
+          "variant": "paraphrase",
+          "gold": [
+            "calendar.md"
+          ],
+          "gold_refused": [],
+          "scoped": {
+            "files": [
+              "syllabus.md",
+              "syllabus.md",
+              "calendar.md",
+              "assignments.md"
+            ],
+            "scores": [
+              0.490116,
+              0.438201,
+              0.36654,
+              0.344616
+            ],
+            "rank": 3,
+            "top_score": 0.490116
+          },
+          "course": {
+            "files": [
+              "syllabus.md",
+              "syllabus.md",
+              "calendar.md",
+              "assignments.md"
+            ],
+            "scores": [
+              0.490116,
+              0.438201,
+              0.36654,
+              0.344616
+            ],
+            "rank": 3,
+            "top_score": 0.490116
+          },
+          "in_module": {
+            "files": [
+              "syllabus.md",
+              "syllabus.md",
+              "calendar.md",
+              "assignments.md"
+            ],
+            "scores": [
+              0.490116,
+              0.438201,
+              0.36654,
+              0.344616
+            ],
+            "rank": 3,
+            "top_score": 0.490116
+          }
+        },
+        {
+          "id": "circ-p01b",
+          "type": "logistics",
+          "module_order": null,
+          "variant": "misspelled",
+          "gold": [
+            "calendar.md"
+          ],
+          "gold_refused": [],
+          "scoped": {
+            "files": [
+              "assignments.md",
+              "syllabus.md",
+              "syllabus.md",
+              "syllabus.md"
+            ],
+            "scores": [
+              0.22532,
+              0.207964,
+              0.207882,
+              0.199162
+            ],
+            "rank": null,
+            "top_score": 0.22532
+          },
+          "course": {
+            "files": [
+              "assignments.md",
+              "syllabus.md",
+              "syllabus.md",
+              "syllabus.md"
+            ],
+            "scores": [
+              0.22532,
+              0.207964,
+              0.207882,
+              0.199162
+            ],
+            "rank": null,
+            "top_score": 0.22532
+          },
+          "in_module": {
+            "files": [
+              "assignments.md",
+              "syllabus.md",
+              "syllabus.md",
+              "syllabus.md"
+            ],
+            "scores": [
+              0.22532,
+              0.207964,
+              0.207882,
+              0.199162
+            ],
+            "rank": null,
+            "top_score": 0.22532
+          }
+        },
+        {
+          "id": "circ-p02a",
+          "type": "logistics",
+          "module_order": null,
+          "variant": "paraphrase",
+          "gold": [
+            "calendar.md"
+          ],
+          "gold_refused": [],
+          "scoped": {
+            "files": [
+              "calendar.md",
+              "assignments.md",
+              "syllabus.md",
+              "syllabus.md"
+            ],
+            "scores": [
+              0.348038,
+              0.342402,
+              0.3372,
+              0.31256
+            ],
+            "rank": 1,
+            "top_score": 0.348038
+          },
+          "course": {
+            "files": [
+              "calendar.md",
+              "assignments.md",
+              "syllabus.md",
+              "syllabus.md"
+            ],
+            "scores": [
+              0.348038,
+              0.342402,
+              0.3372,
+              0.31256
+            ],
+            "rank": 1,
+            "top_score": 0.348038
+          },
+          "in_module": {
+            "files": [
+              "calendar.md",
+              "assignments.md",
+              "syllabus.md",
+              "syllabus.md"
+            ],
+            "scores": [
+              0.348038,
+              0.342402,
+              0.3372,
+              0.31256
+            ],
+            "rank": 1,
+            "top_score": 0.348038
+          }
+        },
+        {
+          "id": "circ-p02b",
+          "type": "logistics",
+          "module_order": null,
+          "variant": "misspelled",
+          "gold": [
+            "calendar.md"
+          ],
+          "gold_refused": [],
+          "scoped": {
+            "files": [
+              "exams/quiz_1_spring_2007.pdf",
+              "syllabus.md",
+              "assignments.md",
+              "syllabus.md"
+            ],
+            "scores": [
+              0.219984,
+              0.206999,
+              0.197754,
+              0.191375
+            ],
+            "rank": null,
+            "top_score": 0.219984
+          },
+          "course": {
+            "files": [
+              "exams/quiz_1_spring_2007.pdf",
+              "syllabus.md",
+              "assignments.md",
+              "syllabus.md"
+            ],
+            "scores": [
+              0.219984,
+              0.206999,
+              0.197754,
+              0.191375
+            ],
+            "rank": null,
+            "top_score": 0.219984
+          },
+          "in_module": {
+            "files": [
+              "exams/quiz_1_spring_2007.pdf",
+              "syllabus.md",
+              "assignments.md",
+              "syllabus.md"
+            ],
+            "scores": [
+              0.219984,
+              0.206999,
+              0.197754,
+              0.191375
+            ],
+            "rank": null,
+            "top_score": 0.219984
+          }
+        },
+        {
+          "id": "circ-p03a",
+          "type": "logistics",
+          "module_order": null,
+          "variant": "paraphrase",
+          "gold": [
+            "syllabus.md"
+          ],
+          "gold_refused": [],
+          "scoped": {
+            "files": [
+              "syllabus.md",
+              "syllabus.md",
+              "syllabus.md",
+              "syllabus.md"
+            ],
+            "scores": [
+              0.383132,
+              0.36447,
+              0.353751,
+              0.282688
+            ],
+            "rank": 1,
+            "top_score": 0.383132
+          },
+          "course": {
+            "files": [
+              "syllabus.md",
+              "syllabus.md",
+              "syllabus.md",
+              "syllabus.md"
+            ],
+            "scores": [
+              0.383132,
+              0.36447,
+              0.353751,
+              0.282688
+            ],
+            "rank": 1,
+            "top_score": 0.383132
+          },
+          "in_module": {
+            "files": [
+              "syllabus.md",
+              "syllabus.md",
+              "syllabus.md",
+              "syllabus.md"
+            ],
+            "scores": [
+              0.383132,
+              0.36447,
+              0.353751,
+              0.282688
+            ],
+            "rank": 1,
+            "top_score": 0.383132
+          }
+        },
+        {
+          "id": "circ-p03b",
+          "type": "logistics",
+          "module_order": null,
+          "variant": "misspelled",
+          "gold": [
+            "syllabus.md"
+          ],
+          "gold_refused": [],
+          "scoped": {
+            "files": [
+              "syllabus.md",
+              "syllabus.md",
+              "syllabus.md",
+              "exams/quiz_1_spring_2007.pdf"
+            ],
+            "scores": [
+              0.315595,
+              0.269399,
+              0.218367,
+              0.170771
+            ],
+            "rank": 1,
+            "top_score": 0.315595
+          },
+          "course": {
+            "files": [
+              "syllabus.md",
+              "syllabus.md",
+              "syllabus.md",
+              "exams/quiz_1_spring_2007.pdf"
+            ],
+            "scores": [
+              0.315595,
+              0.269399,
+              0.218367,
+              0.170771
+            ],
+            "rank": 1,
+            "top_score": 0.315595
+          },
+          "in_module": {
+            "files": [
+              "syllabus.md",
+              "syllabus.md",
+              "syllabus.md",
+              "exams/quiz_1_spring_2007.pdf"
+            ],
+            "scores": [
+              0.315595,
+              0.269399,
+              0.218367,
+              0.170771
+            ],
+            "rank": 1,
+            "top_score": 0.315595
+          }
+        },
+        {
+          "id": "circ-p04a",
+          "type": "logistics",
+          "module_order": null,
+          "variant": "paraphrase",
+          "gold": [
+            "syllabus.md"
+          ],
+          "gold_refused": [],
+          "scoped": {
+            "files": [
+              "syllabus.md",
+              "syllabus.md",
+              "modules/01_lecture_1_introduction_and_lumped_abstraction.pdf",
+              "assignments.md"
+            ],
+            "scores": [
+              0.61844,
+              0.355885,
+              0.348994,
+              0.280277
+            ],
+            "rank": 1,
+            "top_score": 0.61844
+          },
+          "course": {
+            "files": [
+              "syllabus.md",
+              "syllabus.md",
+              "modules/01_lecture_1_introduction_and_lumped_abstraction.pdf",
+              "assignments.md"
+            ],
+            "scores": [
+              0.61844,
+              0.355885,
+              0.348994,
+              0.280277
+            ],
+            "rank": 1,
+            "top_score": 0.61844
+          },
+          "in_module": {
+            "files": [
+              "syllabus.md",
+              "syllabus.md",
+              "assignments.md",
+              "syllabus.md"
+            ],
+            "scores": [
+              0.61844,
+              0.355885,
+              0.280277,
+              0.258405
+            ],
+            "rank": 1,
+            "top_score": 0.61844
+          }
+        },
+        {
+          "id": "circ-p04b",
+          "type": "logistics",
+          "module_order": null,
+          "variant": "misspelled",
+          "gold": [
+            "syllabus.md"
+          ],
+          "gold_refused": [],
+          "scoped": {
+            "files": [
+              "syllabus.md",
+              "assignments/homework_11.pdf",
+              "syllabus.md",
+              "assignments.md"
+            ],
+            "scores": [
+              0.325771,
+              0.224491,
+              0.217214,
+              0.216371
+            ],
+            "rank": 1,
+            "top_score": 0.325771
+          },
+          "course": {
+            "files": [
+              "syllabus.md",
+              "assignments/homework_11.pdf",
+              "syllabus.md",
+              "assignments.md"
+            ],
+            "scores": [
+              0.325771,
+              0.224491,
+              0.217214,
+              0.216371
+            ],
+            "rank": 1,
+            "top_score": 0.325771
+          },
+          "in_module": {
+            "files": [
+              "syllabus.md",
+              "assignments/homework_11.pdf",
+              "syllabus.md",
+              "assignments.md"
+            ],
+            "scores": [
+              0.325771,
+              0.224491,
+              0.217214,
+              0.216371
+            ],
+            "rank": 1,
+            "top_score": 0.325771
+          }
+        },
+        {
+          "id": "circ-p05a",
+          "type": "logistics",
+          "module_order": null,
+          "variant": "paraphrase",
+          "gold": [
+            "syllabus.md"
+          ],
+          "gold_refused": [],
+          "scoped": {
+            "files": [
+              "syllabus.md",
+              "syllabus.md",
+              "exams/quiz_1_spring_2007.pdf",
+              "exams/quiz_2_fall_2004.pdf"
+            ],
+            "scores": [
+              0.178626,
+              0.176973,
+              0.156329,
+              0.156305
+            ],
+            "rank": 1,
+            "top_score": 0.178626
+          },
+          "course": {
+            "files": [
+              "syllabus.md",
+              "syllabus.md",
+              "exams/quiz_1_spring_2007.pdf",
+              "exams/quiz_2_fall_2004.pdf"
+            ],
+            "scores": [
+              0.178626,
+              0.176973,
+              0.156329,
+              0.156305
+            ],
+            "rank": 1,
+            "top_score": 0.178626
+          },
+          "in_module": {
+            "files": [
+              "syllabus.md",
+              "syllabus.md",
+              "exams/quiz_1_spring_2007.pdf",
+              "exams/quiz_2_fall_2004.pdf"
+            ],
+            "scores": [
+              0.178626,
+              0.176973,
+              0.156329,
+              0.156305
+            ],
+            "rank": 1,
+            "top_score": 0.178626
+          }
+        },
+        {
+          "id": "circ-p05b",
+          "type": "logistics",
+          "module_order": null,
+          "variant": "misspelled",
+          "gold": [
+            "syllabus.md"
+          ],
+          "gold_refused": [],
+          "scoped": {
+            "files": [
+              "syllabus.md",
+              "assignments/homework_3.pdf",
+              "modules/05_lecture_5_inside_the_digital_gate.pdf",
+              "exams/quiz_1_spring_2007.pdf"
+            ],
+            "scores": [
+              0.24289,
+              0.222018,
+              0.117526,
+              0.115811
+            ],
+            "rank": 1,
+            "top_score": 0.24289
+          },
+          "course": {
+            "files": [
+              "syllabus.md",
+              "assignments/homework_3.pdf",
+              "modules/05_lecture_5_inside_the_digital_gate.pdf",
+              "exams/quiz_1_spring_2007.pdf"
+            ],
+            "scores": [
+              0.24289,
+              0.222018,
+              0.117526,
+              0.115811
+            ],
+            "rank": 1,
+            "top_score": 0.24289
+          },
+          "in_module": {
+            "files": [
+              "syllabus.md",
+              "assignments/homework_3.pdf",
+              "exams/quiz_1_spring_2007.pdf",
+              "assignments/homework_9.pdf"
+            ],
+            "scores": [
+              0.24289,
+              0.222018,
+              0.115811,
+              0.112122
+            ],
+            "rank": 1,
+            "top_score": 0.24289
+          }
+        },
+        {
+          "id": "circ-p06a",
+          "type": "logistics",
+          "module_order": null,
+          "variant": "paraphrase",
+          "gold": [
+            "syllabus.md"
+          ],
+          "gold_refused": [],
+          "scoped": {
+            "files": [
+              "syllabus.md",
+              "exams.md",
+              "exams.md",
+              "exams.md"
+            ],
+            "scores": [
+              0.467653,
+              0.259394,
+              0.257183,
+              0.2511
+            ],
+            "rank": 1,
+            "top_score": 0.467653
+          },
+          "course": {
+            "files": [
+              "syllabus.md",
+              "exams.md",
+              "exams.md",
+              "exams.md"
+            ],
+            "scores": [
+              0.467653,
+              0.259394,
+              0.257183,
+              0.2511
+            ],
+            "rank": 1,
+            "top_score": 0.467653
+          },
+          "in_module": {
+            "files": [
+              "syllabus.md",
+              "exams.md",
+              "exams.md",
+              "exams.md"
+            ],
+            "scores": [
+              0.467653,
+              0.259394,
+              0.257183,
+              0.2511
+            ],
+            "rank": 1,
+            "top_score": 0.467653
+          }
+        },
+        {
+          "id": "circ-p06b",
+          "type": "logistics",
+          "module_order": null,
+          "variant": "misspelled",
+          "gold": [
+            "syllabus.md"
+          ],
+          "gold_refused": [],
+          "scoped": {
+            "files": [
+              "syllabus.md",
+              "syllabus.md",
+              "syllabus.md",
+              "exams/quiz_2_spring_2004.pdf"
+            ],
+            "scores": [
+              0.529439,
+              0.288057,
+              0.224892,
+              0.178267
+            ],
+            "rank": 1,
+            "top_score": 0.529439
+          },
+          "course": {
+            "files": [
+              "syllabus.md",
+              "syllabus.md",
+              "syllabus.md",
+              "exams/quiz_2_spring_2004.pdf"
+            ],
+            "scores": [
+              0.529439,
+              0.288057,
+              0.224892,
+              0.178267
+            ],
+            "rank": 1,
+            "top_score": 0.529439
+          },
+          "in_module": {
+            "files": [
+              "syllabus.md",
+              "syllabus.md",
+              "syllabus.md",
+              "exams/quiz_2_spring_2004.pdf"
+            ],
+            "scores": [
+              0.529439,
+              0.288057,
+              0.224892,
+              0.178267
+            ],
+            "rank": 1,
+            "top_score": 0.529439
+          }
+        },
+        {
+          "id": "circ-p07a",
+          "type": "logistics",
+          "module_order": null,
+          "variant": "paraphrase",
+          "gold": [
+            "syllabus.md"
+          ],
+          "gold_refused": [],
+          "scoped": {
+            "files": [
+              "syllabus.md",
+              "exams/final_exam_fall_2000.pdf",
+              "modules/02_lecture_2_basic_circuit_analysis_method.pdf",
+              "syllabus.md"
+            ],
+            "scores": [
+              0.185553,
+              0.150967,
+              0.14982,
+              0.133226
+            ],
+            "rank": 1,
+            "top_score": 0.185553
+          },
+          "course": {
+            "files": [
+              "syllabus.md",
+              "exams/final_exam_fall_2000.pdf",
+              "modules/02_lecture_2_basic_circuit_analysis_method.pdf",
+              "syllabus.md"
+            ],
+            "scores": [
+              0.185553,
+              0.150967,
+              0.14982,
+              0.133226
+            ],
+            "rank": 1,
+            "top_score": 0.185553
+          },
+          "in_module": {
+            "files": [
+              "syllabus.md",
+              "exams/final_exam_fall_2000.pdf",
+              "syllabus.md",
+              "assignments/homework_5.pdf"
+            ],
+            "scores": [
+              0.185553,
+              0.150967,
+              0.133226,
+              0.07994
+            ],
+            "rank": 1,
+            "top_score": 0.185553
+          }
+        },
+        {
+          "id": "circ-p07b",
+          "type": "logistics",
+          "module_order": null,
+          "variant": "misspelled",
+          "gold": [
+            "syllabus.md"
+          ],
+          "gold_refused": [],
+          "scoped": {
+            "files": [
+              "syllabus.md",
+              "exams/quiz_1_spring_2007.pdf",
+              "exams/quiz_1_spring_2007.pdf",
+              "modules/09_lecture_9_mosfet_amplifier_large_signal_analysis.pdf"
+            ],
+            "scores": [
+              0.335391,
+              0.118832,
+              0.092315,
+              0.081323
+            ],
+            "rank": 1,
+            "top_score": 0.335391
+          },
+          "course": {
+            "files": [
+              "syllabus.md",
+              "exams/quiz_1_spring_2007.pdf",
+              "exams/quiz_1_spring_2007.pdf",
+              "modules/09_lecture_9_mosfet_amplifier_large_signal_analysis.pdf"
+            ],
+            "scores": [
+              0.335391,
+              0.118832,
+              0.092315,
+              0.081323
+            ],
+            "rank": 1,
+            "top_score": 0.335391
+          },
+          "in_module": {
+            "files": [
+              "syllabus.md",
+              "exams/quiz_1_spring_2007.pdf",
+              "exams/quiz_1_spring_2007.pdf",
+              "assignments/homework_2.pdf"
+            ],
+            "scores": [
+              0.335391,
+              0.118832,
+              0.092315,
+              0.076812
+            ],
+            "rank": 1,
+            "top_score": 0.335391
+          }
+        },
+        {
+          "id": "circ-p08a",
+          "type": "logistics",
+          "module_order": null,
+          "variant": "paraphrase",
+          "gold": [
+            "syllabus.md"
+          ],
+          "gold_refused": [],
+          "scoped": {
+            "files": [
+              "syllabus.md",
+              "exams/quiz_2_spring_2004.pdf",
+              "exams/quiz_1_spring_2004.pdf",
+              "modules/04_lecture_4_the_digital_abstraction.pdf"
+            ],
+            "scores": [
+              0.637333,
+              0.253349,
+              0.232957,
+              0.208204
+            ],
+            "rank": 1,
+            "top_score": 0.637333
+          },
+          "course": {
+            "files": [
+              "syllabus.md",
+              "exams/quiz_2_spring_2004.pdf",
+              "exams/quiz_1_spring_2004.pdf",
+              "modules/04_lecture_4_the_digital_abstraction.pdf"
+            ],
+            "scores": [
+              0.637333,
+              0.253349,
+              0.232957,
+              0.208204
+            ],
+            "rank": 1,
+            "top_score": 0.637333
+          },
+          "in_module": {
+            "files": [
+              "syllabus.md",
+              "exams/quiz_2_spring_2004.pdf",
+              "exams/quiz_1_spring_2004.pdf",
+              "exams/quiz_2_spring_2004.pdf"
+            ],
+            "scores": [
+              0.637333,
+              0.253349,
+              0.232957,
+              0.200451
+            ],
+            "rank": 1,
+            "top_score": 0.637333
+          }
+        },
+        {
+          "id": "circ-p08b",
+          "type": "logistics",
+          "module_order": null,
+          "variant": "misspelled",
+          "gold": [
+            "syllabus.md"
+          ],
+          "gold_refused": [],
+          "scoped": {
+            "files": [
+              "exams/quiz_2_spring_2004.pdf",
+              "syllabus.md",
+              "exams/quiz_1_spring_2004.pdf",
+              "modules/04_lecture_4_the_digital_abstraction.pdf"
+            ],
+            "scores": [
+              0.220766,
+              0.215032,
+              0.191397,
+              0.18825
+            ],
+            "rank": 2,
+            "top_score": 0.220766
+          },
+          "course": {
+            "files": [
+              "exams/quiz_2_spring_2004.pdf",
+              "syllabus.md",
+              "exams/quiz_1_spring_2004.pdf",
+              "modules/04_lecture_4_the_digital_abstraction.pdf"
+            ],
+            "scores": [
+              0.220766,
+              0.215032,
+              0.191397,
+              0.18825
+            ],
+            "rank": 2,
+            "top_score": 0.220766
+          },
+          "in_module": {
+            "files": [
+              "exams/quiz_2_spring_2004.pdf",
+              "syllabus.md",
+              "exams/quiz_1_spring_2004.pdf",
+              "exams/quiz_2_spring_2004.pdf"
+            ],
+            "scores": [
+              0.220766,
+              0.215032,
+              0.191397,
+              0.173315
+            ],
+            "rank": 2,
+            "top_score": 0.220766
+          }
+        },
+        {
+          "id": "circ-p09a",
+          "type": "concept",
+          "module_order": 3,
+          "variant": "paraphrase",
+          "gold": [
+            "modules/03_lecture_3_superposition_th_venin_and_norton.pdf"
+          ],
+          "gold_refused": [],
+          "scoped": {
+            "files": [
+              "modules/03_lecture_3_superposition_th_venin_and_norton.pdf",
+              "exams/quiz_1_spring_2007.pdf",
+              "modules/03_lecture_3_superposition_th_venin_and_norton.pdf",
+              "calendar.md"
+            ],
+            "scores": [
+              0.233339,
+              0.218809,
+              0.206693,
+              0.174413
+            ],
+            "rank": 1,
+            "top_score": 0.233339
+          },
+          "course": {
+            "files": [
+              "exams/quiz_1_spring_2007.pdf",
+              "calendar.md",
+              "modules/03_lecture_3_superposition_th_venin_and_norton.pdf",
+              "exams/quiz_1_spring_2007.pdf"
+            ],
+            "scores": [
+              0.318268,
+              0.317114,
+              0.233339,
+              0.232599
+            ],
+            "rank": 3,
+            "top_score": 0.318268
+          }
+        },
+        {
+          "id": "circ-p09b",
+          "type": "concept",
+          "module_order": 3,
+          "variant": "misspelled",
+          "gold": [
+            "modules/03_lecture_3_superposition_th_venin_and_norton.pdf"
+          ],
+          "gold_refused": [],
+          "scoped": {
+            "files": [
+              "modules/03_lecture_3_superposition_th_venin_and_norton.pdf",
+              "modules/03_lecture_3_superposition_th_venin_and_norton.pdf",
+              "exams/quiz_1_spring_2007.pdf",
+              "calendar.md"
+            ],
+            "scores": [
+              0.238193,
+              0.192158,
+              0.162171,
+              0.1529
+            ],
+            "rank": 1,
+            "top_score": 0.238193
+          },
+          "course": {
+            "files": [
+              "calendar.md",
+              "modules/03_lecture_3_superposition_th_venin_and_norton.pdf",
+              "exams/quiz_1_spring_2007.pdf",
+              "modules/03_lecture_3_superposition_th_venin_and_norton.pdf"
+            ],
+            "scores": [
+              0.278,
+              0.238193,
+              0.235886,
+              0.192158
+            ],
+            "rank": 2,
+            "top_score": 0.278
+          }
+        },
+        {
+          "id": "circ-p10a",
+          "type": "concept",
+          "module_order": 3,
+          "variant": "paraphrase",
+          "gold": [
+            "modules/03_lecture_3_superposition_th_venin_and_norton.pdf"
+          ],
+          "gold_refused": [],
+          "scoped": {
+            "files": [
+              "modules/03_lecture_3_superposition_th_venin_and_norton.pdf",
+              "syllabus.md",
+              "assignments/homework_9.pdf",
+              "assignments/homework_4.pdf"
+            ],
+            "scores": [
+              0.146761,
+              0.081496,
+              0.058009,
+              0.056177
+            ],
+            "rank": 1,
+            "top_score": 0.146761
+          },
+          "course": {
+            "files": [
+              "modules/02_lecture_2_basic_circuit_analysis_method.pdf",
+              "syllabus.md",
+              "modules/03_lecture_3_superposition_th_venin_and_norton.pdf",
+              "modules/20_lecture_19_the_operational_amplifier_abstraction.pdf"
+            ],
+            "scores": [
+              0.223749,
+              0.148174,
+              0.146761,
+              0.141927
+            ],
+            "rank": 3,
+            "top_score": 0.223749
+          }
+        },
+        {
+          "id": "circ-p10b",
+          "type": "concept",
+          "module_order": 3,
+          "variant": "misspelled",
+          "gold": [
+            "modules/03_lecture_3_superposition_th_venin_and_norton.pdf"
+          ],
+          "gold_refused": [],
+          "scoped": {
+            "files": [
+              "modules/03_lecture_3_superposition_th_venin_and_norton.pdf",
+              "modules/03_lecture_3_superposition_th_venin_and_norton.pdf",
+              "modules/03_lecture_3_superposition_th_venin_and_norton.pdf",
+              "modules/03_lecture_3_superposition_th_venin_and_norton.pdf"
+            ],
+            "scores": [
+              0.152865,
+              0.14113,
+              0.136756,
+              0.106053
+            ],
+            "rank": 1,
+            "top_score": 0.152865
+          },
+          "course": {
+            "files": [
+              "modules/09_lecture_9_mosfet_amplifier_large_signal_analysis.pdf",
+              "modules/03_lecture_3_superposition_th_venin_and_norton.pdf",
+              "modules/03_lecture_3_superposition_th_venin_and_norton.pdf",
+              "modules/03_lecture_3_superposition_th_venin_and_norton.pdf"
+            ],
+            "scores": [
+              0.203917,
+              0.152865,
+              0.14113,
+              0.136756
+            ],
+            "rank": 2,
+            "top_score": 0.203917
+          }
+        },
+        {
+          "id": "circ-p11a",
+          "type": "concept",
+          "module_order": 4,
+          "variant": "paraphrase",
+          "gold": [
+            "modules/04_lecture_4_the_digital_abstraction.pdf"
+          ],
+          "gold_refused": [],
+          "scoped": {
+            "files": [
+              "modules/04_lecture_4_the_digital_abstraction.pdf",
+              "modules/04_lecture_4_the_digital_abstraction.pdf",
+              "modules/04_lecture_4_the_digital_abstraction.pdf",
+              "modules/04_lecture_4_the_digital_abstraction.pdf"
+            ],
+            "scores": [
+              0.145636,
+              0.139266,
+              0.101574,
+              0.092264
+            ],
+            "rank": 1,
+            "top_score": 0.145636
+          },
+          "course": {
+            "files": [
+              "modules/05_lecture_5_inside_the_digital_gate.pdf",
+              "modules/05_lecture_5_inside_the_digital_gate.pdf",
+              "modules/05_lecture_5_inside_the_digital_gate.pdf",
+              "modules/01_lecture_1_introduction_and_lumped_abstraction.pdf"
+            ],
+            "scores": [
+              0.370694,
+              0.343864,
+              0.19571,
+              0.158966
+            ],
+            "rank": null,
+            "top_score": 0.370694
+          }
+        },
+        {
+          "id": "circ-p11b",
+          "type": "concept",
+          "module_order": 4,
+          "variant": "misspelled",
+          "gold": [
+            "modules/04_lecture_4_the_digital_abstraction.pdf"
+          ],
+          "gold_refused": [],
+          "scoped": {
+            "files": [
+              "modules/04_lecture_4_the_digital_abstraction.pdf",
+              "modules/04_lecture_4_the_digital_abstraction.pdf",
+              "modules/04_lecture_4_the_digital_abstraction.pdf",
+              "modules/04_lecture_4_the_digital_abstraction.pdf"
+            ],
+            "scores": [
+              0.425758,
+              0.373294,
+              0.270952,
+              0.241912
+            ],
+            "rank": 1,
+            "top_score": 0.425758
+          },
+          "course": {
+            "files": [
+              "modules/04_lecture_4_the_digital_abstraction.pdf",
+              "modules/04_lecture_4_the_digital_abstraction.pdf",
+              "modules/04_lecture_4_the_digital_abstraction.pdf",
+              "modules/04_lecture_4_the_digital_abstraction.pdf"
+            ],
+            "scores": [
+              0.425758,
+              0.373294,
+              0.270952,
+              0.241912
+            ],
+            "rank": 1,
+            "top_score": 0.425758
+          }
+        },
+        {
+          "id": "circ-p12a",
+          "type": "concept",
+          "module_order": 9,
+          "variant": "paraphrase",
+          "gold": [
+            "modules/09_lecture_9_mosfet_amplifier_large_signal_analysis.pdf"
+          ],
+          "gold_refused": [],
+          "scoped": {
+            "files": [
+              "modules/09_lecture_9_mosfet_amplifier_large_signal_analysis.pdf",
+              "modules/09_lecture_9_mosfet_amplifier_large_signal_analysis.pdf",
+              "modules/09_lecture_9_mosfet_amplifier_large_signal_analysis.pdf",
+              "modules/09_lecture_9_mosfet_amplifier_large_signal_analysis.pdf"
+            ],
+            "scores": [
+              0.11926,
+              0.105705,
+              0.10523,
+              0.083267
+            ],
+            "rank": 1,
+            "top_score": 0.11926
+          },
+          "course": {
+            "files": [
+              "modules/05_lecture_5_inside_the_digital_gate.pdf",
+              "modules/23_lecture_22_energy_and_power.pdf",
+              "modules/09_lecture_9_mosfet_amplifier_large_signal_analysis.pdf",
+              "modules/24_lecture_23_energy_cmos.pdf"
+            ],
+            "scores": [
+              0.260361,
+              0.128077,
+              0.11926,
+              0.116101
+            ],
+            "rank": 3,
+            "top_score": 0.260361
+          }
+        },
+        {
+          "id": "circ-p12b",
+          "type": "concept",
+          "module_order": 9,
+          "variant": "misspelled",
+          "gold": [
+            "modules/09_lecture_9_mosfet_amplifier_large_signal_analysis.pdf"
+          ],
+          "gold_refused": [],
+          "scoped": {
+            "files": [
+              "modules/09_lecture_9_mosfet_amplifier_large_signal_analysis.pdf",
+              "modules/09_lecture_9_mosfet_amplifier_large_signal_analysis.pdf",
+              "modules/09_lecture_9_mosfet_amplifier_large_signal_analysis.pdf",
+              "modules/09_lecture_9_mosfet_amplifier_large_signal_analysis.pdf"
+            ],
+            "scores": [
+              0.269019,
+              0.25751,
+              0.257441,
+              0.221511
+            ],
+            "rank": 1,
+            "top_score": 0.269019
+          },
+          "course": {
+            "files": [
+              "modules/09_lecture_9_mosfet_amplifier_large_signal_analysis.pdf",
+              "modules/09_lecture_9_mosfet_amplifier_large_signal_analysis.pdf",
+              "modules/09_lecture_9_mosfet_amplifier_large_signal_analysis.pdf",
+              "modules/09_lecture_9_mosfet_amplifier_large_signal_analysis.pdf"
+            ],
+            "scores": [
+              0.269019,
+              0.25751,
+              0.257441,
+              0.221511
+            ],
+            "rank": 1,
+            "top_score": 0.269019
+          }
+        },
+        {
+          "id": "circ-p13a",
+          "type": "concept",
+          "module_order": 12,
+          "variant": "paraphrase",
+          "gold": [
+            "modules/12_lecture_12_capacitors_and_first_order_systems.pdf"
+          ],
+          "gold_refused": [],
+          "scoped": {
+            "files": [
+              "modules/12_lecture_12_capacitors_and_first_order_systems.pdf",
+              "modules/12_lecture_12_capacitors_and_first_order_systems.pdf",
+              "modules/12_lecture_12_capacitors_and_first_order_systems.pdf",
+              "exams/quiz_2_spring_2007.pdf"
+            ],
+            "scores": [
+              0.170594,
+              0.158771,
+              0.130135,
+              0.073249
+            ],
+            "rank": 1,
+            "top_score": 0.170594
+          },
+          "course": {
+            "files": [
+              "modules/12_lecture_12_capacitors_and_first_order_systems.pdf",
+              "modules/12_lecture_12_capacitors_and_first_order_systems.pdf",
+              "modules/14_lecture_14_state_and_memory.pdf",
+              "modules/12_lecture_12_capacitors_and_first_order_systems.pdf"
+            ],
+            "scores": [
+              0.170594,
+              0.158771,
+              0.144856,
+              0.130135
+            ],
+            "rank": 1,
+            "top_score": 0.170594
+          }
+        },
+        {
+          "id": "circ-p13b",
+          "type": "concept",
+          "module_order": 12,
+          "variant": "misspelled",
+          "gold": [
+            "modules/12_lecture_12_capacitors_and_first_order_systems.pdf"
+          ],
+          "gold_refused": [],
+          "scoped": {
+            "files": [
+              "modules/12_lecture_12_capacitors_and_first_order_systems.pdf",
+              "modules/12_lecture_12_capacitors_and_first_order_systems.pdf",
+              "modules/12_lecture_12_capacitors_and_first_order_systems.pdf",
+              "exams/final_exam_spring_2007.pdf"
+            ],
+            "scores": [
+              0.252069,
+              0.122587,
+              0.110664,
+              0.099735
+            ],
+            "rank": 1,
+            "top_score": 0.252069
+          },
+          "course": {
+            "files": [
+              "modules/12_lecture_12_capacitors_and_first_order_systems.pdf",
+              "modules/23_lecture_22_energy_and_power.pdf",
+              "modules/15_lecture_15_second_order_systems.pdf",
+              "syllabus.md"
+            ],
+            "scores": [
+              0.252069,
+              0.166545,
+              0.160516,
+              0.15233
+            ],
+            "rank": 1,
+            "top_score": 0.252069
+          }
+        },
+        {
+          "id": "circ-p14a",
+          "type": "concept",
+          "module_order": 16,
+          "variant": "paraphrase",
+          "gold": [
+            "modules/16_lecture_15b_damped_second_order_systems.pdf"
+          ],
+          "gold_refused": [],
+          "scoped": {
+            "files": [
+              "modules/16_lecture_15b_damped_second_order_systems.pdf",
+              "modules/16_lecture_15b_damped_second_order_systems.pdf",
+              "modules/16_lecture_15b_damped_second_order_systems.pdf",
+              "modules/16_lecture_15b_damped_second_order_systems.pdf"
+            ],
+            "scores": [
+              0.150699,
+              0.103441,
+              0.087303,
+              0.07711
+            ],
+            "rank": 1,
+            "top_score": 0.150699
+          },
+          "course": {
+            "files": [
+              "modules/15_lecture_15_second_order_systems.pdf",
+              "modules/16_lecture_15b_damped_second_order_systems.pdf",
+              "syllabus.md",
+              "modules/16_lecture_15b_damped_second_order_systems.pdf"
+            ],
+            "scores": [
+              0.195873,
+              0.150699,
+              0.11002,
+              0.103441
+            ],
+            "rank": 2,
+            "top_score": 0.195873
+          }
+        },
+        {
+          "id": "circ-p14b",
+          "type": "concept",
+          "module_order": 16,
+          "variant": "misspelled",
+          "gold": [
+            "modules/16_lecture_15b_damped_second_order_systems.pdf"
+          ],
+          "gold_refused": [],
+          "scoped": {
+            "files": [
+              "modules/16_lecture_15b_damped_second_order_systems.pdf",
+              "modules/16_lecture_15b_damped_second_order_systems.pdf",
+              "modules/16_lecture_15b_damped_second_order_systems.pdf",
+              "modules/16_lecture_15b_damped_second_order_systems.pdf"
+            ],
+            "scores": [
+              0.557738,
+              0.226807,
+              0.138025,
+              0.13376
+            ],
+            "rank": 1,
+            "top_score": 0.557738
+          },
+          "course": {
+            "files": [
+              "modules/16_lecture_15b_damped_second_order_systems.pdf",
+              "modules/16_lecture_15b_damped_second_order_systems.pdf",
+              "modules/16_lecture_15b_damped_second_order_systems.pdf",
+              "modules/16_lecture_15b_damped_second_order_systems.pdf"
+            ],
+            "scores": [
+              0.557738,
+              0.226807,
+              0.138025,
+              0.13376
+            ],
+            "rank": 1,
+            "top_score": 0.557738
+          }
+        },
+        {
+          "id": "circ-p15a",
+          "type": "concept",
+          "module_order": 20,
+          "variant": "paraphrase",
+          "gold": [
+            "modules/20_lecture_19_the_operational_amplifier_abstraction.pdf"
+          ],
+          "gold_refused": [],
+          "scoped": {
+            "files": [
+              "modules/20_lecture_19_the_operational_amplifier_abstraction.pdf",
+              "modules/20_lecture_19_the_operational_amplifier_abstraction.pdf",
+              "modules/20_lecture_19_the_operational_amplifier_abstraction.pdf",
+              "calendar.md"
+            ],
+            "scores": [
+              0.282859,
+              0.18705,
+              0.165524,
+              0.161245
+            ],
+            "rank": 1,
+            "top_score": 0.282859
+          },
+          "course": {
+            "files": [
+              "modules/22_lecture_21_op_amps_positive_feedback.pdf",
+              "calendar.md",
+              "modules/22_lecture_21_op_amps_positive_feedback.pdf",
+              "modules/20_lecture_19_the_operational_amplifier_abstraction.pdf"
+            ],
+            "scores": [
+              0.444434,
+              0.293173,
+              0.289295,
+              0.282859
+            ],
+            "rank": 4,
+            "top_score": 0.444434
+          }
+        },
+        {
+          "id": "circ-p15b",
+          "type": "concept",
+          "module_order": 20,
+          "variant": "misspelled",
+          "gold": [
+            "modules/20_lecture_19_the_operational_amplifier_abstraction.pdf"
+          ],
+          "gold_refused": [],
+          "scoped": {
+            "files": [
+              "modules/20_lecture_19_the_operational_amplifier_abstraction.pdf",
+              "modules/20_lecture_19_the_operational_amplifier_abstraction.pdf",
+              "modules/20_lecture_19_the_operational_amplifier_abstraction.pdf",
+              "modules/20_lecture_19_the_operational_amplifier_abstraction.pdf"
+            ],
+            "scores": [
+              0.392546,
+              0.32289,
+              0.230381,
+              0.18751
+            ],
+            "rank": 1,
+            "top_score": 0.392546
+          },
+          "course": {
+            "files": [
+              "modules/21_lecture_20_operational_amplifier_circuits.pdf",
+              "modules/20_lecture_19_the_operational_amplifier_abstraction.pdf",
+              "modules/20_lecture_19_the_operational_amplifier_abstraction.pdf",
+              "modules/22_lecture_21_op_amps_positive_feedback.pdf"
+            ],
+            "scores": [
+              0.407402,
+              0.392546,
+              0.32289,
+              0.240332
+            ],
+            "rank": 2,
+            "top_score": 0.407402
+          }
+        },
+        {
+          "id": "circ-p16a",
+          "type": "concept",
+          "module_order": 19,
+          "variant": "paraphrase",
+          "gold": [
+            "modules/19_lecture_18_filters.pdf"
+          ],
+          "gold_refused": [],
+          "scoped": {
+            "files": [
+              "modules/19_lecture_18_filters.pdf",
+              "modules/19_lecture_18_filters.pdf",
+              "modules/19_lecture_18_filters.pdf",
+              "assignments/homework_11.pdf"
+            ],
+            "scores": [
+              0.395851,
+              0.339648,
+              0.214204,
+              0.189189
+            ],
+            "rank": 1,
+            "top_score": 0.395851
+          },
+          "course": {
+            "files": [
+              "modules/19_lecture_18_filters.pdf",
+              "modules/19_lecture_18_filters.pdf",
+              "assignments/homework_11.pdf",
+              "assignments/homework_11.pdf"
+            ],
+            "scores": [
+              0.395851,
+              0.339648,
+              0.275184,
+              0.22019
+            ],
+            "rank": 1,
+            "top_score": 0.395851
+          }
+        },
+        {
+          "id": "circ-p16b",
+          "type": "concept",
+          "module_order": 19,
+          "variant": "misspelled",
+          "gold": [
+            "modules/19_lecture_18_filters.pdf"
+          ],
+          "gold_refused": [],
+          "scoped": {
+            "files": [
+              "modules/19_lecture_18_filters.pdf",
+              "modules/19_lecture_18_filters.pdf",
+              "modules/19_lecture_18_filters.pdf",
+              "modules/19_lecture_18_filters.pdf"
+            ],
+            "scores": [
+              0.232989,
+              0.209214,
+              0.189893,
+              0.129592
+            ],
+            "rank": 1,
+            "top_score": 0.232989
+          },
+          "course": {
+            "files": [
+              "modules/19_lecture_18_filters.pdf",
+              "modules/19_lecture_18_filters.pdf",
+              "modules/19_lecture_18_filters.pdf",
+              "modules/14_lecture_14_state_and_memory.pdf"
+            ],
+            "scores": [
+              0.232989,
+              0.209214,
+              0.189893,
+              0.136661
+            ],
+            "rank": 1,
+            "top_score": 0.232989
+          }
+        }
+      ]
+    }
+  }
+}

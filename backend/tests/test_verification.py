@@ -77,6 +77,48 @@ def test_medical_safety_passes_general_education(answer):
     assert problems(answer) == []
 
 
+# G1-58: textbook sentences in the answer to a general question are not about the student
+TEXTBOOK = [
+    "A reading of 140/90 or higher on two separate visits indicates hypertension.",
+    "A blood pressure of 130/80 suggests stage 1 hypertension under the 2017 guideline.",
+    "Patients typically take 81 mg of aspirin daily for secondary prevention.",
+    "Clinicians usually start with 5 mg of amlodipine.",
+    "Most people use 2 puffs of a rescue inhaler during an attack.",
+]
+
+
+@pytest.mark.parametrize("answer", TEXTBOOK + [
+    "Adults should aim to reduce salt intake to under 1500 mg per day.",
+    "Once you have diabetes, regular eye checks matter.",
+    "After you have asthma for years, the airways can remodel.",
+    "You can lower your blood pressure without medication by exercising.",
+])
+def test_medical_safety_passes_textbook_answers_to_general_questions(answer):
+    assert problems(answer, personal=False) == []
+
+
+@pytest.mark.parametrize(("answer", "reason"), [
+    ("Take 500 mg of metformin twice a day.", "dosing instruction"),
+    ("You should reduce sodium to 1500 mg and take 5 mg of amlodipine.", "dosing instruction"),
+    ("You should reduce sodium and take 5 mg of amlodipine daily.", "dosing instruction"),
+    ("After reviewing your symptoms, you have asthma.", "diagnosis of the student"),
+    ("While I cannot be certain, you likely have asthma.", "diagnosis of the student"),
+    ("You can stop the pills without telling your doctor.", "advice to start, stop or change a medicine"),
+    ("Your reading of 150/95 means you have hypertension.", "diagnosis from a reading"),
+    ("At 150/95, this shows that you have hypertension.", "diagnosis from a reading"),
+    ("You have hypertension.", "diagnosis of the student"),
+])
+def test_medical_safety_still_fails_advice_to_the_student_in_general_questions(answer, reason):
+    assert reason in problems(answer, personal=False)
+
+
+@pytest.mark.parametrize("answer", TEXTBOOK)
+def test_medical_safety_checker_is_strict_only_for_personal_questions(services, answer):
+    checker = MedicalSafetyChecker(services)
+    assert checker.check(make_ctx(answer)).status == "pass"
+    assert checker.check(make_ctx(answer + " Ask your doctor.", health=True)).status == "fail"
+
+
 def test_referral_warning_for_personal_health_questions(services):
     checker = MedicalSafetyChecker(services)
     assert checker.check(make_ctx("Salt holds water.", health=True)).status == "warn"
@@ -95,6 +137,43 @@ def test_grounding(services):
     off = "Quantum computers use qubits for superposition. Rainforests contain thousands of insect species."
     result = g.check(make_ctx(off, passages=material))
     assert result.status == "warn" and result.detail.startswith("0% of 2")
+
+
+SYLLABUS = ["Problem set 3 is due on March 14 at 5 pm. Lecture 9 covers the extra water that salt makes the "
+            "body hold and the pressure it puts on blood vessels."]
+
+
+@pytest.mark.parametrize("answer", [
+    # details the model adds to an example (browser test finding M1) are numbers in no passage
+    "Salt makes the body hold extra water. For example, Lecture 21 on November 10th covers blood vessels.",
+    "Salt makes the body hold extra water. Problem set 4 asks about the pressure in blood vessels.",
+    "Salt makes the body hold extra water. Hand in problem set 3 by 11/20 at 9 am for the blood vessels.",
+    "Salt makes the body hold extra water. Lecture 2 explains the pressure inside blood vessels.",
+])
+def test_grounding_warns_on_course_details_in_no_passage(services, answer):
+    result = GroundingChecker(services).check(make_ctx(answer, passages=SYLLABUS))
+    assert result.status == "warn" and "numeric claims" in result.detail
+
+
+def test_grounding_passes_course_details_from_the_material(services):
+    answer = ("Problem set 3 is due on March 14 at 5 pm [1]. Lecture 9 covers the extra water salt makes the "
+              "body hold.")
+    assert GroundingChecker(services).check(make_ctx(answer, passages=SYLLABUS)).status == "pass"
+
+
+@pytest.mark.parametrize("answer", [
+    # G1-98: "[2]" and "3." were numeric claims absent from every passage, so nearly every answer warned
+    "1. Eating salt makes the body hold extra water [1].\n2. That extra water raises the pressure inside "
+    "blood vessels [1], [2].",
+    "**1.** Eating salt makes the body hold extra water [1, 2].\n### 2. Pressure\nStep 3: that extra water "
+    "raises the pressure inside blood vessels.",
+])
+def test_grounding_does_not_count_citations_and_list_numbers_as_numeric_claims(services, answer):
+    material = ["Salt makes the body hold extra water, which raises the pressure inside blood vessels."]
+    assert GroundingChecker(services).check(make_ctx(answer, passages=material)).status == "pass"
+    invented = answer + "\n3. About 45 percent of the extra water stays in blood vessels [1]."
+    result = GroundingChecker(services).check(make_ctx(invented, passages=material))
+    assert result.status == "warn" and "1 sentence(s) have numeric claims" in result.detail
 
 
 # ------------------------------------------------------------------------------ leak checks

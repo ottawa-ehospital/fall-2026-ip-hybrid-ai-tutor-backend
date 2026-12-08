@@ -97,8 +97,9 @@ class SemanticAnalysis(BaseModel):
     reliable: bool = False
     label_origin: str = "unavailable"
     reason: str = "semantic models unavailable"
-    # v4 (task T5): course logistics (deadlines, grading) skip personalization and prefer the syllabus
-    question_kind: Literal["concept", "logistics"] = "concept"
+    # v4 (task T5): course logistics (deadlines, grading) skip personalization and prefer the syllabus;
+    # own_learning (Y17): about the student's own learning record, kept local
+    question_kind: Literal["concept", "logistics", "own_learning"] = "concept"
 
 
 class EvidenceAssessment(BaseModel):
@@ -143,6 +144,7 @@ class LLMResult(BaseModel):
     latency_ms: float
     fell_back: bool = False
     cut_off: bool = False  # the model stopped at max_tokens: the answer is incomplete
+    reasoning_tokens: int | None = None  # hidden reasoning, part of completion_tokens (Responses API)
 
 
 class CheckResult(BaseModel):
@@ -205,6 +207,29 @@ class CloudLabels(BaseModel):
     detail: Detail
 
 
+class RecordKc(BaseModel):
+    module: str  # the module's title
+    name: str  # the KC's name
+    band: str  # as on My progress: basic / intermediate / advanced / mastered
+
+
+class RecordQuiz(BaseModel):
+    title: str
+    score: int
+    total: int
+    wrong_kcs: list[str] = []  # names of the KCs of the wrongly answered questions
+
+
+class OwnRecord(BaseModel):
+    """Y18: the student's own learning record, for a question about it (question kind own_learning). Local
+    prompt only, like the rest of LearnerContext."""
+
+    kcs: list[RecordKc] = []
+    more_kcs: int = 0  # KCs left out to keep the prompt short (the strongest ones)
+    misconceptions: list[str] = []  # the open misconceptions, as the student sees them
+    quizzes: list[RecordQuiz] = []  # the latest attempts, newest first
+
+
 class LearnerContext(BaseModel):
     """Full learner view for the LOCAL model only. Never sent to the cloud."""
 
@@ -216,6 +241,8 @@ class LearnerContext(BaseModel):
     personalized: bool = True
     # V15: the student's own presentation request (scanned at save); below the instructor's rules
     answer_instruction: str = ""
+    # Y18: only for a question about the student's own learning
+    record: OwnRecord | None = None
 
     def to_cloud_labels(self) -> CloudLabels:
         return CloudLabels(
@@ -414,8 +441,9 @@ class RequestContext(BaseModel):
     _request_started: float = PrivateAttr(default_factory=perf_counter)
 
     @property
-    def question_type(self) -> Literal["concept", "logistics"]:
-        """Course logistics or concept (T5), set by the analyze_route step; concept until it ran."""
+    def question_type(self) -> Literal["concept", "logistics", "own_learning"]:
+        """Course logistics, the student's own learning (Y17) or concept (T5), set by the analyze_route step;
+        concept until it ran."""
         return self.semantic_analysis.question_kind if self.semantic_analysis else "concept"
 
     def set_progress_sink(self, sink) -> None:

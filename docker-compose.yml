@@ -1,4 +1,4 @@
-# PACT (Privacy-Aware Course Tutor): one command to run the whole system (task Z8; guide 4.2).
+# ScholarMind AI (a privacy-aware course tutor): one command to run the whole system (task Z8; guide 4.2).
 #   docker compose up --build            -> http://localhost:8080  (local: plain HTTP)
 # The proxy image builds the frontend from its own repository, checked out next to this one
 # (../fall-2026-ip-hybrid-ai-tutor-frontend); set FRONTEND_DIR in .env if it lives elsewhere.
@@ -13,16 +13,27 @@
 # Networks: `public` (proxy, api, worker) and `internal` (internal: true; db, api, worker). The database is on
 # the internal network only, so it is not reachable from outside the stack; only the proxy publishes ports.
 #
-# Names: the project is `pact`, so containers, networks and volumes are pact-api-1, pact_db-data, ...,
-# whatever the folder is called; the images are pact-api (api and worker) and pact-proxy. Inside the stack the
-# database user and name stay `tutor`. A stack started under another project name keeps its data only with that
-# name: set COMPOSE_PROJECT_NAME in .env (scholarmind for a stack started between X9 and X9r, or the folder name,
-# for example hybrid-ai-tutor, for one started before X9); otherwise Compose creates new, empty pact_* volumes.
+# Names (tasks X9, X9s): the project is `scholarmind`, so containers, networks and volumes are
+# scholarmind-api-1, scholarmind_db-data, ..., whatever the folder is called; the images are scholarmind-api
+# (api and worker) and scholarmind-proxy. Inside the stack the database user and name stay `tutor`. A stack
+# started under another project name keeps its data only with that name: set COMPOSE_PROJECT_NAME in .env
+# (pact for a stack started with the PACT version, between X9r and X9s, or the folder name, for example
+# hybrid-ai-tutor, for one started before X9); otherwise Compose creates new, empty scholarmind_* volumes. A
+# stack started with the earlier ScholarMind version (X9 until X9r) already uses scholarmind.
 
-name: pact
+name: scholarmind
+
+# Container logs (task Q15): Docker keeps them without limit by default; at most 5 files of 10 MB per container.
+# They carry request ids and counts, never question text (rule 1).
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "5"
 
 x-app: &app
-  image: pact-api
+  image: scholarmind-api
+  logging: *logging
   build:
     context: .
     dockerfile: Dockerfile
@@ -51,6 +62,7 @@ services:
   db:
     # PostgreSQL (task Z3). The password comes from POSTGRES_PASSWORD in .env; the data lives in db-data.
     image: postgres:16-alpine
+    logging: *logging
     environment:
       POSTGRES_USER: tutor
       POSTGRES_DB: tutor
@@ -67,6 +79,9 @@ services:
 
   api:
     <<: *app
+    # the api alone (the image's default command runs the api and the worker together)
+    command: ["python", "-m", "uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers",
+              "--forwarded-allow-ips", "*"]
 
   worker:
     # background jobs (index rebuilds, instructor AI, evaluations, usage reset) and the live settings switch
@@ -86,7 +101,8 @@ services:
 
   proxy:
     # Caddy: serves the frontend and forwards /api to the api service; HTTPS with a domain (deploy/Caddyfile)
-    image: pact-proxy
+    image: scholarmind-proxy
+    logging: *logging
     build:
       context: .
       dockerfile: deploy/proxy.Dockerfile
@@ -108,6 +124,7 @@ services:
   # ---- monitoring (task Z13): `docker compose --profile monitoring up -d`; not started otherwise ----------
   prometheus:
     image: prom/prometheus:v2.55.1
+    logging: *logging
     profiles: [monitoring]
     command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.retention.time=30d"]
     volumes:
@@ -120,6 +137,7 @@ services:
 
   alertmanager:
     image: prom/alertmanager:v0.27.0
+    logging: *logging
     profiles: [monitoring]
     command: ["--config.file=/etc/alertmanager/alertmanager.yml"]
     volumes:
@@ -129,6 +147,7 @@ services:
 
   grafana:
     image: grafana/grafana:11.3.0
+    logging: *logging
     profiles: [monitoring]
     environment:
       GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-}
@@ -150,6 +169,7 @@ services:
   searxng:
     # self-hosted metasearch (docs/WEB_SEARCH.md); only the api calls it, with queries from search_query()
     image: searxng/searxng:2026.10.4-44b98e610
+    logging: *logging
     profiles: [searxng]
     environment:
       SEARXNG_SECRET: ${SEARXNG_SECRET:-}  # required by SearXNG: set it in .env (a long random string)

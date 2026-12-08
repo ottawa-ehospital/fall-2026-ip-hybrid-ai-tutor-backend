@@ -4,6 +4,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from sqlalchemy.exc import OperationalError
 
 from app.api.v1 import api_router
 from app.api.v2 import api_router_v2
@@ -13,6 +14,7 @@ from app.api.v2.errors import (
     api_error_handler,
     catalog_error_handler,
     course_error_handler,
+    database_down_handler,
     error,
     usage_limit_handler,
 )
@@ -80,7 +82,7 @@ async def _no_store(request: Request, call_next):
 
 def create_app() -> FastAPI:
     app = FastAPI(
-        title="PACT: Privacy-Aware Course Tutor",
+        title="ScholarMind AI: a privacy-aware course tutor",
         version="0.1.0",
         description=("Course tutor that keeps student data private: a local model the course controls, "
                      "a cloud model only for de-identified text, and a local learner model. "
@@ -104,6 +106,7 @@ def create_app() -> FastAPI:
     app.add_exception_handler(CourseError, course_error_handler)
     app.add_exception_handler(CatalogError, catalog_error_handler)
     app.add_exception_handler(ApiError, api_error_handler)
+    app.add_exception_handler(OperationalError, database_down_handler)
     return app
 
 

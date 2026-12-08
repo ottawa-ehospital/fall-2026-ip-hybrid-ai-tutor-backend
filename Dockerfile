@@ -1,7 +1,8 @@
 # Backend image. Build context: the repository root (it needs config.yaml, content/, data/routing/models and
-# data/medical_rag too).
-#   docker build -t tutor-api .
-#   docker build --build-arg SPACY_MODEL=en_core_web_sm -t tutor-api .   # smaller, for tests
+# data/medical_rag too). Without a command it runs the api and the worker together (deploy/run/start.sh), so
+# a deployment that updates one service gets both; Compose starts them as two services with their own commands.
+#   docker build -t scholarmind-api .
+#   docker build --build-arg SPACY_MODEL=en_core_web_sm -t scholarmind-api .   # smaller, for tests
 # The image carries every local model the app needs (spaCy, the routing encoder and LR/SVM weights, the two
 # evidence models): it runs offline and never downloads a model while a student is asking.
 FROM python:3.12-slim
@@ -49,6 +50,11 @@ SentenceTransformer(sys.argv[1], device='cpu', revision=R.get(sys.argv[1])); \
     "${EMBEDDING_MODEL}" "${RELEVANCE_MODEL}" "${ANSWERABILITY_MODEL}" \
     && chmod -R a+rX /opt/hf
 
+# security updates (Q12, Trivy in CI): the base image's Debian packages, and setuptools from PyPI instead of
+# the old copy the PyTorch index installs (it bundles a jaraco.context with a path traversal, CVE-2026-23949).
+# After the model layers, so a rebuild for a new fix keeps them cached.
+RUN apt-get update && apt-get upgrade -y --no-install-recommends && rm -rf /var/lib/apt/lists/*     && pip install --upgrade "setuptools>=84"
+
 # 3) trained routing weights, the bundled medical sources (MedlinePlus pages for RAG), application code,
 #    configuration, course content and the demo seed script
 COPY data/routing/models /app/models/routing
@@ -68,6 +74,11 @@ RUN cd backend && python -m app.routing.prepare --check \
     && python -c "from app.core.config import get_settings; from app.rag import load_retriever; \
 load_retriever(get_settings().rag.impl)"
 
+COPY --chmod=755 deploy/run/start.sh /usr/local/bin/start.sh
+COPY --chmod=755 deploy/run/healthcheck.sh /usr/local/bin/healthcheck.sh
+# a Windows checkout may have turned the scripts into CRLF
+RUN sed -i 's/\r$//' /usr/local/bin/start.sh /usr/local/bin/healthcheck.sh
+
 RUN useradd --create-home --uid 10001 tutor && mkdir -p /app/var && chown tutor /app/var
 USER tutor
 WORKDIR /app/backend
@@ -76,4 +87,5 @@ EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=60s --retries=3 \
     CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health', timeout=4)"
 
-CMD ["python", "-m", "uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers", "--forwarded-allow-ips", "*"]
+# the api first (it applies the database migrations), then the worker; either stopping ends the container
+CMD ["/usr/local/bin/start.sh"]

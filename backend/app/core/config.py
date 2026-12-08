@@ -58,7 +58,7 @@ class RoutingConfig(Section):
     ood_similarity_threshold: float = Field(0.25, ge=0, le=1)
     relevance_model: str = "cross-encoder/ms-marco-MiniLM-L6-v2"
     answerability_model: str = "cross-encoder/qnli-electra-base"
-    relevance_threshold: float = Field(0.6, ge=0, le=1)
+    relevance_threshold: float = Field(0.1, ge=0, le=1)  # Y22, see config.yaml
     answerability_threshold: float = Field(0.8, ge=0, le=1)
     current_source_max_age_days: int = Field(30, ge=1)
     max_evidence_windows: int = Field(32, ge=1, le=128)
@@ -189,7 +189,7 @@ class CourseModelConfig(Section):
 class LearnerConfig(Section):
     knowledge: str = "bkt"
     preference: str = "simple"
-    weak_evidence: bool = False
+    weak_evidence: bool = True  # X11, see config.yaml
     personalize: bool = True  # False: every answer is unpersonalized (E3 "personalization off" condition)
     levels: LevelsConfig = LevelsConfig()
     recommender: RecommenderConfig = RecommenderConfig()
@@ -247,10 +247,26 @@ class CloudLLMConfig(Section):
     audit_echo: bool = False  # E4: answer cloud requests with a local echo instead of a provider
 
 
+class ConnectionRulesConfig(Section):
+    """Where a model connection may point (app/llm/ssrf.py, acceptance M-31). All three are known before the
+    first start, so a deployment is protected from it on."""
+
+    # the deployment's own services, refused for every connection (Compose and docker run names); the
+    # backend's own host name is added at run time
+    system_hosts: list[str] = ["db", "postgres", "api", "web", "worker", "proxy", "caddy", "prometheus",
+                               "alertmanager", "grafana", "searxng", "backend", "frontend"]
+    # hosts a trusted local connection may use (it receives original student text). Empty: the host of
+    # VLLM_BASE_URL; empty and no VLLM_BASE_URL (development): any private address. Loopback only if listed.
+    trusted_local_hosts: list[str] = []
+    # networks never allowed, e.g. the VPC range of the database or other private services ("10.0.0.0/16")
+    blocked_networks: list[str] = []
+
+
 class LLMConfig(Section):
     local: LocalLLMConfig = LocalLLMConfig()
     understand: UnderstandLLMConfig = UnderstandLLMConfig()
     cloud: CloudLLMConfig = CloudLLMConfig()
+    connections: ConnectionRulesConfig = ConnectionRulesConfig()
 
 
 class ContentConfig(Section):
@@ -362,6 +378,10 @@ class Settings(BaseSettings):
     site_address: str | None = None
     cloud_base_url: str = "https://api.openai.com/v1"
     cloud_api_key: SecretStr | None = None
+    # the .env cloud model's API (v7 Y13): Chat Completions (`openai_compat`: OpenAI, DeepSeek, Kimi, ...) or
+    # OpenAI's Responses API; and its reasoning setting (`default` sends none; see app/llm/openai_compat.py)
+    cloud_kind: Literal["openai_compat", "openai_responses"] = "openai_compat"
+    cloud_reasoning: Literal["default", "off", "low", "medium", "high"] = "default"
     # web search keys, one per provider: TAVILY_API_KEY for `api`, OPENAI_API_KEY for `openai`
     tavily_api_key: SecretStr | None = None
     openai_api_key: SecretStr | None = None

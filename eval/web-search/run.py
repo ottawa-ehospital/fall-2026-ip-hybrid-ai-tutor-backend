@@ -306,7 +306,9 @@ async def run_arm(arm: str, q: dict, api: OpenAI, settings: dict, search=None, m
             except Exception as e:  # the app skips a failed search; so does the evaluation
                 search_error = f"{type(e).__name__}: {e}"[:200]
             search_s = time.perf_counter() - t0
-        passages = [c.text for c in found]
+        from app.prompts.render import passage_text
+
+        passages = [passage_text(c) for c in found]  # labelled as web sources, as the app does since X1
         out = await api.respond(ANSWER_MODEL, prompt(q, passages))
         search_cost = {"C": TAVILY_CALL, "E": OPENAI_PASSAGES_CALL}.get(arm, 0.0)
         row.update(answer=out["text"], urls=[c.source for c in found], cited=[], passages=passages,
@@ -688,4 +690,7 @@ def main(argv=None, **inject) -> int:
 
 
 if __name__ == "__main__":
+    # questions and reports are not ASCII: a Windows console that is not UTF-8 must not crash (G1-64)
+    for stream in (sys.stdout, sys.stderr):
+        stream.reconfigure(encoding="utf-8", errors="replace")
     sys.exit(main())

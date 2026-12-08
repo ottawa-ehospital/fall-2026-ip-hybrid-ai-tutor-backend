@@ -1,4 +1,5 @@
 import asyncio
+import re
 from time import perf_counter
 
 from app.core.registry import steps
@@ -11,7 +12,8 @@ from app.pipeline.settings_view import (
     router_of,
     routing_threshold,
 )
-from app.pipeline.steps.analyze_route import route_input
+from app.pipeline.steps.analyze_route import asks_about_conversation, asks_own_learning, route_input
+from app.routing.course_info import with_course_info
 from app.routing.evidence import assess_evidence, select_passages
 
 UNVERIFIED_SOURCES_NOTE = "The course sources below were found by search but not checked for relevance."
@@ -19,6 +21,15 @@ UNVERIFIED_SOURCES_NOTE = "The course sources below were found by search but not
 # does not say "not checked" under a routing panel that says the material was checked (Q1-02)
 UNCONFIRMED_SOURCES_NOTE = ("The course sources below were found by search, but the relevance check could "
                             "not confirm that they answer this question.")
+
+OWN_LEARNING_REASON = "Local: the question is about the student's own learning record."
+CONVERSATION_REASON = "Local: the question is about this conversation, which only the local model sees."
+
+
+def keep_local(ctx: RequestContext, reason: str) -> None:
+    ctx.target = "local"
+    if ctx.route is not None:
+        ctx.route = ctx.route.model_copy(update={"target": "local", "reasons": [*ctx.route.reasons, reason]})
 
 
 def sources_note(passages, evidence_ran: bool, checked: bool) -> str | None:
@@ -35,6 +46,30 @@ def sources_note(passages, evidence_ran: bool, checked: bool) -> str | None:
     return None
 
 
+CITATION = re.compile(r"\[(\d{1,3})\]")
+
+
+def settle_unconfirmed_sources(ctx: RequestContext, keep_for: str | None = None) -> None:
+    """After the answer is written (m-4, m-5): when every passage is the retriever's unconfirmed fallback, the
+    answer's own citations decide what the student sees. An answer that cites none of them (typically "the
+    material does not cover this") gets neither the sources nor UNCONFIRMED_SOURCES_NOTE: they would be listed
+    under an answer that does not use them. An answer that cites them keeps every source (its [n] numbers stay
+    valid) without the note, since the answer itself is built on them. Passages that are relevant, web
+    passages or a mix are left alone, so no citation number moves. `keep_for`: a warning under which the
+    sources stay as they are (the safe replacement answer points to them)."""
+    if UNCONFIRMED_SOURCES_NOTE not in ctx.warnings or not ctx.answer:
+        return
+    if keep_for and keep_for in ctx.warnings:
+        return
+    if not ctx.passages or any(c.metadata.get("evidence_check") != "unverified" or c.metadata.get("web")
+                               for c in ctx.passages):
+        return
+    cited = {int(n) for n in CITATION.findall(ctx.answer)}
+    if not cited & set(range(1, len(ctx.passages) + 1)):
+        ctx.passages = []
+    ctx.warnings = [w for w in ctx.warnings if w != UNCONFIRMED_SOURCES_NOTE]
+
+
 @steps.register("route")
 class RouteStep(BaseStep):
     """Calls the configured router (Tongkai's black box) and compares the score with the threshold."""
@@ -46,6 +81,13 @@ class RouteStep(BaseStep):
         ctx = await self._decide(ctx)
         if local_only(ctx) and ctx.target == "cloud":  # course setting: never the cloud model
             ctx.target = "local"
+        if ctx.target == "cloud" and asks_own_learning(ctx):
+            # Y17: the answer is in the student's learning record, which only the local model may see; the
+            # same rule for every router and course type, before the cloud gate of the generate step
+            keep_local(ctx, OWN_LEARNING_REASON)
+        elif ctx.target == "cloud" and asks_about_conversation(ctx):
+            # Y19: "summarize what we discussed" needs the earlier answers, which never go to the cloud
+            keep_local(ctx, CONVERSATION_REASON)
         return ctx
 
     async def _decide(self, ctx: RequestContext) -> RequestContext:
@@ -83,8 +125,13 @@ class RouteStep(BaseStep):
         ctx.target = "cloud"  # failures must never silently admit a question to Local
         x = route_input(ctx)
         analysis = ctx.semantic_analysis or await asyncio.to_thread(router.analyze, x)
+        # course-agnostic routing: the course's own facts as evidence, and (when semantic.COURSE_SUPPORT is
+        # on) its material as training support
+        ctx.passages = with_course_info(ctx.passages, ctx.course, x.sanitized_question)
+        x = route_input(ctx)
+        analysis = await asyncio.to_thread(router.with_course_support, analysis, x)
         threshold = routing_threshold(ctx, self.services)
-        if router.capable(analysis, threshold):
+        if router.wants_evidence(analysis, threshold):
             t0 = perf_counter()
             await ctx.report("evidence", "running", "Checking relevance and question support.")
             evidence = await asyncio.to_thread(assess_evidence, x, analysis, router.cfg)
@@ -103,7 +150,8 @@ class RouteStep(BaseStep):
         # from the routing decision: relevant ones if the evidence models ran, otherwise unverified ones.
         ctx.passages = select_passages(x, score.evidence, self.services.settings.routing,
                                        logistics=ctx.question_type == "logistics",
-                                       fresh=analysis.requires_fresh_evidence)
+                                       fresh=analysis.requires_fresh_evidence,
+                                       course=score.target == "local" and router.course_question(x, analysis))
         note = sources_note(ctx.passages, evidence is not None, score.evidence.checked)
         if note:
             ctx.warnings.append(note)

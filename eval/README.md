@@ -14,6 +14,7 @@ each push, and a **full mode** against the real servers, run on request.
 | `privacy-audit/` | **E4** Does any profile or identity data reach the cloud? `--e6`: the E6 questions end to end, incl. "no personal health question reaches the cloud" | `run.py`, `run.py --e6` | `run.py --smoke` (exit 1 on any leak) | `results/report.md`, `results/e6/report.md` |
 | `routing-ece/` | **T4** How do the shipped routers (lr, svm) route questions of the ECE and computer science packs? Labelled questions in `data/routing/ece_cs_questions.jsonl`; accuracy, confusion, cloud share per pack and type; in-memory retraining experiment | `run.py` (~1 min, no model, no network; local encoder) | - | `results/report.md`, `results/metrics.json`, `results/candidate/` |
 | `course-rag-packs/` | **S11** Does the course index find the right file for student questions on the open course packs (medical science, life science, ECE, computer science)? | `run.py` (~5 min for eight packs, no model, no network; needs the unpacked packs) | `run.py --smoke` (~6 min, not in CI: needs the packs) | `results/report.md`, `results/metrics.json` |
+| `regression/` | **Q5** Does the main path of every role still work on a new build from `main`? Browser retest of the three roles and the open items of v6-plan section 0 | by hand (checklist in the report) | - | `q5-2026-12-05.md` |
 
 ```powershell
 .venv\Scripts\python eval\understand-tagging\run.py --repeat 2
@@ -71,6 +72,16 @@ forced to the cloud route. The recording cloud client is installed through confi
 the allow-list, identity (usernames, display names), profile data (student IDs, item and misconception IDs,
 misconception texts) and typed PII, and checks the database (outside `account`) and the logs for identity and raw
 typed PII. **Any leak gives exit code 1**, so the run can gate CI or a release.
+
+`--v2` (task Q11, results in `results/v2/`) asks the same questions through API v2 in the demo course: concept
+questions in the `high_blood_pressure` module (so the understand step tags KC codes and the request log stores
+them), plus two logistics questions about the whole course that retrieve a course announcement. The stub router
+has no semantic pre-screen, so the audit supplies its result: the question kind, and "needs recent information"
+for every ask, so every cloud ask reaches the web search step. The search call itself is replaced by a recorder
+(nothing is searched), and the queries the step sent (`search_query()`, rule 5) are checked for planted values
+and identities. It also downloads a course export and checks its files for question text and planted values, and
+checks the logs for question text. The run stops with exit code 2 if no query was sent, no cloud request held
+the announcement, no request log held KC codes or the export failed: a path with nothing to check is not audited.
 
 The same switches work on a normal server, for an audit of a manual session:
 

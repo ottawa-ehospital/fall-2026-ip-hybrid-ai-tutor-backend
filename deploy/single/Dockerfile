@@ -2,17 +2,18 @@
 # one container, for hosts that run plain `docker run` instead of Docker Compose. The database is outside
 # (for example Amazon RDS for PostgreSQL 16). Build context: the repository root, with the frontend repository as
 # the build context `web`; the api image comes first:
-#   docker build -t pact-api .
-#   docker build -f deploy/single/Dockerfile --build-context web=../fall-2026-ip-hybrid-ai-tutor-frontend -t pact .
-# Run (deploy/README.md, "One container"):
-#   docker run -d --name pact --restart unless-stopped -p 8080:8080 --env-file pact.env -v /srv/pact:/app/var pact
+#   docker build -t scholarmind-api .
+#   docker build -f deploy/single/Dockerfile --build-context web=../fall-2026-ip-hybrid-ai-tutor-frontend \
+#     -t scholarmind .
+# Run (deploy/README.md, "One container"; a host that ran the PACT version keeps -v /srv/pact:/app/var):
+#   docker run -d --name scholarmind --restart unless-stopped -p 8080:8080 --env-file scholarmind.env #     -v /srv/scholarmind:/app/var scholarmind
 #
 # Behaviour is the Compose stack's: the same api image, the same Caddyfile (security headers, streamed answers,
 # upload size), made from deploy/Caddyfile at build time by make_caddyfile.py. Only one container may run
 # against a database (login limits, the model gateway's queue and the web search cache live in the process).
-ARG BASE_IMAGE=pact-api
+ARG BASE_IMAGE=scholarmind-api
 
-FROM node:20-slim AS web
+FROM node:22-slim AS web
 WORKDIR /web
 COPY --from=web package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
@@ -21,7 +22,7 @@ COPY --from=web public public
 COPY --from=web src src
 RUN npm run build
 
-FROM caddy:2.8-alpine AS caddy
+FROM caddy:2.11-alpine AS caddy
 
 FROM ${BASE_IMAGE}
 USER root

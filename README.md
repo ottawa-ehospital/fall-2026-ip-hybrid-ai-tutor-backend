@@ -1,6 +1,6 @@
-# PACT: Privacy-Aware Course Tutor
+# ScholarMind AI: a privacy-aware course tutor
 
-PACT is a course tutor for any subject (ELG 5902, Group 1). Instructors create courses, import their class list and
+ScholarMind AI is a course tutor for any subject (ELG 5902, Group 1). Instructors create courses, import their class list and
 upload their material; students ask questions about the course. The system removes personal information
 locally, then routes each question to a local model the course controls or to a cloud model. Answers cite the
 course material and adapt to what the student already knows. Original questions and learner profiles never
@@ -74,7 +74,7 @@ docker compose up -d --build
 
 ## Development
 
-Requirements: Python 3.12, Node 20+, PostgreSQL for the backend tests. On bash use `.venv/bin/` (Linux, macOS)
+Requirements: Python 3.12, Node 22.12+ (the frontend tests; building alone works from Node 20.19), PostgreSQL for the backend tests. On bash use `.venv/bin/` (Linux, macOS)
 or `.venv/Scripts/` (Git Bash) instead of `.venv\Scripts\`.
 
 ```powershell

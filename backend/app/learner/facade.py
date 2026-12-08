@@ -4,6 +4,8 @@ It hides which KnowledgeModel / PreferenceModel is configured, applies the conse
 LearnerContext for the prompt builder. Everything here stays inside the privacy boundary; the cloud only
 ever sees LearnerContext.to_cloud_labels().
 """
+from collections.abc import Collection
+from datetime import UTC, datetime, timedelta
 from typing import TYPE_CHECKING
 
 from sqlalchemy import Engine
@@ -22,6 +24,12 @@ if TYPE_CHECKING:
     from app.learner.checks import Graded
 
 LEVEL_ORDER: dict[Level, int] = {"basic": 0, "intermediate": 1, "advanced": 2}
+WEAK_CAP_HOURS = 24  # X11: at most one weak update per KC in this window
+
+
+def _aware(t: datetime) -> datetime:
+    """SQLite returns naive UTC timestamps; PostgreSQL returns aware ones."""
+    return t if t.tzinfo else t.replace(tzinfo=UTC)
 
 
 class LearnerModel:
@@ -73,16 +81,24 @@ class LearnerModel:
         if asked:  # the question touches known KCs: the weakest of them decides (design §6)
             return min((states[k].level for k in asked), key=LEVEL_ORDER.__getitem__)
         if not topic_kcs:
-            return "intermediate"
+            # a question about the whole course (no module chosen): every KC of the course, so the level
+            # matches My progress (Y18; it was always "intermediate")
+            topic_kcs = [k.id for code in self.content.topics() for k in self.content.kcs(code)]
+            if not topic_kcs:
+                return "intermediate"
+            states = {**self.knowledge.state(student_id, topic_kcs), **states}
         # TEMPORARY until the understand step (Step 11) tags questions with KCs: the topic's mean mastery,
         # with hysteresis against the last topic level
         mean = sum(states[k].p_mastery for k in topic_kcs) / len(topic_kcs)
         previous = self.repo.topic_level(student_id, topic)
-        lv = self.cfg.levels
-        level = level_with_hysteresis(mean, previous, lv.basic_below, lv.advanced_above, lv.hysteresis)
+        level = self._aggregate_level(mean, previous)
         if level != previous:
             self.repo.save_topic_level(student_id, topic, level)
         return level
+
+    def _aggregate_level(self, mastery: float, previous: Level | None) -> Level:
+        lv = self.cfg.levels
+        return level_with_hysteresis(mastery, previous, lv.basic_below, lv.advanced_above, lv.hysteresis)
 
     # ------------------------------------------------------------------ evidence
     def observe(self, student_id: str, evidence: Evidence) -> KcState | None:
@@ -92,18 +108,25 @@ class LearnerModel:
         return self.knowledge.update(student_id, evidence)
 
     def observe_request(self, student_id: str, evidence: list[Evidence]) -> list[KcState]:
-        """Evidence from one request: at most one weak update per KC (design §5.1)."""
+        """Evidence from one request: at most one weak update per KC (design §5.1), and none for a KC that had
+        one in the last WEAK_CAP_HOURS (X11: a student who keeps asking about a topic does not lose level on
+        every question)."""
         seen_weak: set[str] = set()
         out = []
         for ev in evidence:
             if ev.kind == "weak":
-                if ev.kc_id in seen_weak:
+                if ev.kc_id in seen_weak or self._weak_recently(student_id, ev.kc_id):
                     continue
                 seen_weak.add(ev.kc_id)
             state = self.observe(student_id, ev)
             if state:
                 out.append(state)
         return out
+
+    def _weak_recently(self, student_id: str, kc_id: str) -> bool:
+        since = datetime.now(UTC) - timedelta(hours=WEAK_CAP_HOURS)
+        return any(row.kind == "weak" and _aware(row.created_at) >= since
+                   for row in self.repo.evidence(student_id, kc_id))
 
     def apply_diagnostic(self, student_id: str, topic: str,
                          answers: list[tuple[str, str]]) -> tuple[dict[str, bool], list[str]]:
@@ -139,7 +162,17 @@ class LearnerModel:
 
     def band(self, state: KcState) -> str:
         """What the student sees: basic / intermediate / advanced, or mastered. Never the probability."""
-        return "mastered" if state.p_mastery >= self.cfg.recommender.mastered else state.level
+        return self._band(state.p_mastery, state.level)
+
+    def course_band(self, states: Collection[KcState]) -> str:
+        if not states:
+            return "not_assessed"
+        # S13: Apply the usual mastery bands to the mean of all KCs, without chat-level hysteresis.
+        mean = sum(state.p_mastery for state in states) / len(states)
+        return self._band(mean, self._aggregate_level(mean, None))
+
+    def _band(self, mastery: float, level: Level) -> str:
+        return "mastered" if mastery >= self.cfg.recommender.mastered else level
 
     # ------------------------------------------------------------ misconceptions
     def misconception_stated(self, student_id: str, mc_id: str) -> str | None:

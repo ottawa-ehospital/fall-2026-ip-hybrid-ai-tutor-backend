@@ -11,7 +11,13 @@ from app.core.services import build_services
 from app.pipeline.steps.privacy_filter import PrivacyFilterStep
 from app.pipeline.steps.restore import RestoreStep
 from app.pipeline.steps.route import RouteStep
-from app.privacy.analyzer import Finding, PIIAnalyzer, PrivacyFilterUnavailable, resolve_overlaps
+from app.privacy.analyzer import (
+    Finding,
+    PIIAnalyzer,
+    PrivacyFilterUnavailable,
+    clean_person,
+    resolve_overlaps,
+)
 from app.privacy.anonymizer import anonymize, restore
 from app.storage.models import RequestLog
 
@@ -103,6 +109,18 @@ def test_health_cases_personal_vs_general(analyzer):
     ("My SIN is 046 454 286.", [("ID_NUMBER", "046 454 286")]),
     ("I was born on March 3, 2001.", [("DATE_OF_BIRTH", "born on March 3, 2001")]),
     ("I live at 75 Laurier Avenue East.", [("ADDRESS", "75 Laurier Avenue")]),
+    # Y24: a number and a street type word in a course sentence are not an address
+    ("When will lecture 3 take place?", []),
+    ("When will Lecture 3 Take Place?", []),
+    ("Is the week 5 Place Cells reading required?", []),
+    ("The tutorial is in room 2 Main Street building.", []),
+    ("What are the 3 main ways to drive a stepper motor?", []),
+    ("Why did 2 head CT scans disagree?", []),
+    ("Send it to 18 Maple Drive, please.", [("ADDRESS", "18 Maple Drive")]),
+    ("My place is 42 elm st.", [("ADDRESS", "42 elm st.")]),
+    ("I live at 18 maple drive.", [("ADDRESS", "18 maple drive.")]),  # an address cue: any case
+    ("I live at 18 MAPLE DRIVE.", [("ADDRESS", "18 MAPLE DRIVE.")]),
+    ("I live in Ottawa. When will lecture 3 take place?", []),
     # gaps found by the E6 held-out set (eval/privacy-filter/holdout_review.md)
     ("I need advice on managing my diabetes diet.", [("HEALTH_DETAIL", "diabetes")]),
     ("My uncle's pneumonia made me worry.", [("HEALTH_DETAIL", "pneumonia")]),
@@ -153,6 +171,36 @@ def test_french(analyzer, text, types, cloud_safe):
     found = analyzer.analyze(text)
     assert {f.type for f in found} == types
     assert (not any(f.type in analyzer.cfg.local_only_types for f in found)) == cloud_safe
+
+
+@pytest.mark.parametrize(("text", "name"), [
+    ("I'm Maya Chen, student 300418277.", "Maya Chen"),
+    ("Mason Reid here, question on lab 2.", "Mason Reid"),
+    ("Jennifer Holt asked about the quiz.", "Jennifer Holt"),
+    ("Jessica Park missed the lecture.", "Jessica Park"),
+    ("Monica Ruiz wants an extension.", "Monica Ruiz"),
+    ("Mesut Arslan sent the report.", "Mesut Arslan"),
+])
+def test_french_lead_keeps_english_names_whole(text, name):
+    """The French function words "ma", "je", "mon", "mes" are not cut from the start of an English name:
+    "I'm Maya Chen" became "I'm Ma<PERSON_1>" and leaked "Ma" to the cloud."""
+    start = text.index(name)
+    f = clean_person(text, Finding("PERSON", start, start + len(name), 0.85))
+    assert f is not None and text[f.start:f.end] == name
+
+
+@pytest.mark.parametrize(("value", "name"), [
+    ("Je m'appelle Chloé Martin", "Chloé Martin"),
+    ("Je suis Chloé Martin", "Chloé Martin"),
+    ("Ma Chloé", "Chloé"),
+    ("Mes amis", None),
+    ("J'ai de l'asthme", None),
+    ("l'Hôpital", "Hôpital"),
+    ("Je", None),
+])
+def test_french_lead_is_cut(value, name):
+    f = clean_person(value, Finding("PERSON", 0, len(value), 0.85))
+    assert (value[f.start:f.end] if f else None) == name
 
 
 def test_overlaps_prefer_longer_then_higher_score():

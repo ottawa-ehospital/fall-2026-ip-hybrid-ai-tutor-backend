@@ -1,6 +1,6 @@
 # Individual view by the student's choice (task V23, design for review)
 
-State: design only, agreed in principle by Z on 2026-11-21. **Prof. Abbas decided on 2026-11-17 that
+State: design only, agreed in principle by Z on 2026-11-21; not built, dropped by Z on 2026-12-07. **Prof. Abbas decided on 2026-11-17 that
 instructors see class statistics only in this version; this design is switched off until he agrees.** The code
 stays behind `learner.instructor_individual_view` (default `false`, V1); nothing here changes a deployment
 where the switch is off.
@@ -144,5 +144,5 @@ reads things or on mode changes; the property test above checks it on generated 
 ## Not decided here
 
 - Whether teaching assistants may see shared students (there is no TA role).
-- Whether the instructor may message a shared student from PACT (no messaging exists).
+- Whether the instructor may message a shared student from ScholarMind AI (no messaging exists).
 - Prof. Abbas's agreement for any course with real students.

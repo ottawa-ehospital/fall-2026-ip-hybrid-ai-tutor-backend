@@ -226,6 +226,54 @@ async def test_a_failed_model_call_names_the_model_without_class_names():
     assert "local model" in str(caught.value) and "Error" not in str(caught.value)
 
 
+class FlakyOpenAI(FakeOpenAI):
+    """Raises the given errors in order, then answers; counts the calls."""
+
+    def __init__(self, *errors):
+        super().__init__()
+        self.errors, self.calls = list(errors), 0
+
+    async def _create(self, **kwargs):
+        self.calls += 1
+        if self.errors:
+            raise self.errors.pop(0)
+        return await super()._create(**kwargs)
+
+
+async def test_openai_compat_timeout_is_not_retried(monkeypatch):
+    """Q6: the SDK retried a timeout, so a stalled local model kept a student waiting twice the timeout."""
+    monkeypatch.setattr("app.llm.openai_compat.RETRY_DELAY_S", 0)
+    req = httpx.Request("POST", "https://x")
+    slow = FlakyOpenAI(openai.APITimeoutError(request=req), openai.APITimeoutError(request=req))
+    client = OpenAICompatClient("https://x", "k", "m", client=slow, backend="local")
+    with pytest.raises(LLMUnavailable, match="did not answer in time"):
+        await client.complete(MSGS)
+    assert slow.calls == 1
+    with pytest.raises(LLMUnavailable):
+        async for _ in OpenAICompatClient("https://x", "k", "m", client=slow, backend="local").stream(MSGS):
+            pass
+    assert slow.calls == 2  # one more call for the stream, not retried either
+
+
+async def test_openai_compat_retries_once_on_connection_error_or_server_error(monkeypatch):
+    monkeypatch.setattr("app.llm.openai_compat.RETRY_DELAY_S", 0)
+    req = httpx.Request("POST", "https://x")
+    busy = httpx.Response(503, request=req)
+    once = FlakyOpenAI(openai.APIConnectionError(request=req))
+    answer = await OpenAICompatClient("https://x", "k", "m", client=once).complete(MSGS)
+    assert answer.text == "Cloud answer."
+    assert once.calls == 2
+    twice = FlakyOpenAI(openai.InternalServerError("busy", response=busy, body=None),
+                        openai.InternalServerError("busy", response=busy, body=None))
+    with pytest.raises(LLMError):
+        await OpenAICompatClient("https://x", "k", "m", client=twice).complete(MSGS)
+    assert twice.calls == 2
+
+
+def test_the_sdk_does_not_retry_by_itself():
+    assert OpenAICompatClient("https://x", "k", "m")._args["max_retries"] == 0
+
+
 async def test_openai_compat_reasoning_used_the_whole_budget(caplog):
     """deepseek-flash: hidden reasoning counts against max_tokens and can leave no answer text."""
     client = OpenAICompatClient("https://x", "k", "m", client=FakeOpenAI(reply="", finish_reason="length"))
@@ -246,3 +294,59 @@ async def test_real_local_model_smoke():
     client = build_local_client(s, s.llm.local.model, temperature=0.0, timeout_s=60, max_tokens=64)
     res = await client.complete([{"role": "user", "content": "Reply with exactly one word: hello"}])
     assert res.text and res.backend == "local" and res.completion_tokens
+
+
+async def test_a_json_object_only_cloud_gets_the_field_names_and_a_structure_draft_passes():
+    """A hosted API (DeepSeek) knows only "json_object": the structure drafts' field names were never in the
+    instructions, the model made up its own, and every cloud draft of KCs, check items or misconceptions
+    failed as an invalid structure. The schema now goes into the instructions, inside the cloud gate."""
+    from app.core.schemas import Chunk
+    from app.instructor_ai.structure_drafts import generate_structure_draft
+    from app.llm.cloud_guard import CloudClient
+
+    good = {"items": [{"name": "Quartzzyme modules", "prerequisite_names": [], "citations": [1],
+                       "definition": "The three imaginary modules of the course."}]}
+    made_up = {"knowledge_components": [{"title": "Quartzzyme modules", "source": 1}]}
+
+    class JsonObjectOnly(FakeOpenAI):
+        async def _create(self, **kwargs):
+            system = kwargs["messages"][0]["content"]
+            fields = all(f'"{name}"' in system for name in ("items", "name", "definition", "citations"))
+            self.reply = json.dumps(good if fields else made_up)
+            return await super()._create(**kwargs)
+
+    fake = JsonObjectOnly()
+    cloud = CloudClient(OpenAICompatClient("https://api.deepseek.test", "k", "deepseek-flash", client=fake))
+    gateway = SimpleNamespace(cloud_client=lambda settings: cloud)
+    chunk = Chunk(text="A fictional course about Quartzzyme has three imaginary modules.",
+                  source="course/101/_course/guide.md", topic="course:101", score=0.8,
+                  metadata={"course_id": 101})
+    draft = await generate_structure_draft(course_id=101, kind="kcs", passages=[chunk], gateway=gateway,
+                                           settings=None, model="cloud")
+    assert fake.kwargs["response_format"] == {"type": "json_object"}
+    assert [item.name for item in draft.items] == ["Quartzzyme modules"]
+    messages = fake.kwargs["messages"]
+    # the evidence stays in the user turn
+    assert len(messages) == 2 and "Quartzzyme" in messages[1]["content"]
+
+
+async def test_the_schema_goes_into_the_instructions_only_without_schema_output():
+    schema = {"type": "object", "properties": {"items": {"type": "array"}}}
+    hosted = FakeOpenAI(reply="{}")
+    await OpenAICompatClient("https://x", "k", "m", client=hosted).complete(MSGS, json_schema=schema)
+    system = hosted.kwargs["messages"][0]["content"]
+    assert system.startswith("s\n\n")
+    assert '{"type":"object","properties":{"items":{"type":"array"}}}' in system
+    # the caller's list is not changed
+    assert hosted.kwargs["messages"][1:] == MSGS[1:] and MSGS[0]["content"] == "s"
+    no_system = FakeOpenAI(reply="{}")
+    await OpenAICompatClient("https://x", "k", "m", client=no_system).complete(MSGS[1:],
+                                                                             json_schema=schema)
+    assert no_system.kwargs["messages"][0]["role"] == "system" and len(no_system.kwargs["messages"]) == 2
+    plain = FakeOpenAI()
+    await OpenAICompatClient("https://x", "k", "m", client=plain).complete(MSGS)
+    assert plain.kwargs["messages"] == MSGS  # no schema asked, nothing added
+    own = FakeOpenAI(reply="{}")
+    await OpenAICompatClient("http://10.0.0.5:8000/v1", "k", "m", client=own,
+                             schema_output=True).complete(MSGS, json_schema=schema)
+    assert own.kwargs["messages"] == MSGS  # the server constrains the answer itself

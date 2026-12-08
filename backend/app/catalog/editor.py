@@ -110,6 +110,15 @@ def _audit(db: Session, actor_id: int | None, action: str, course_id: int, detai
         db.add(AuditLog(account_id=actor_id, action=action, target=f"course:{course_id}", details=details))
 
 
+def _name_free(db: Session, course_id: int, name: str, kc_id: int | None = None) -> None:
+    """Two active KCs of a course may not share a name (case ignored), on create as on edit."""
+    q = select(Kc.name).where(Kc.course_id == course_id, Kc.status == "active")
+    if kc_id is not None:
+        q = q.where(Kc.id != kc_id)
+    if name.casefold() in {n.casefold() for n in db.exec(q).all()}:
+        raise CatalogConflict("another active KC of this course has this name")
+
+
 def _not_blank(value: str, what: str) -> None:
     if not value.strip():
         raise CatalogError(f"{what} cannot be empty")
@@ -244,6 +253,7 @@ class CatalogEditor:
                   definition: str = "", prerequisite_ids: list[int] = ()) -> tuple[Kc, list[int]]:
         with self._db() as db:
             _get(db, Module, course_id, module_id, "module")
+            _name_free(db, course_id, name.strip())
             kc = Kc(course_id=course_id, module_id=module_id, code=code.strip(), name=name.strip(),
                     definition=definition, difficulty=difficulty, status="active")
             db.add(kc)
@@ -271,10 +281,7 @@ class CatalogEditor:
                 if name in changes:
                     setattr(kc, name, changes[name].strip() if name == "name" else changes[name])
             if kc.status == "active" and ("name" in changes or "status" in changes):
-                others = db.exec(select(Kc.name).where(Kc.course_id == course_id, Kc.status == "active",
-                                                       Kc.id != kc.id)).all()
-                if kc.name.casefold() in {n.casefold() for n in others}:
-                    raise CatalogConflict("another active KC of this course has this name")
+                _name_free(db, course_id, kc.name, kc.id)
             db.add(kc)
             if "prerequisite_ids" in changes:
                 self._set_prerequisites(db, course_id, kc, changes["prerequisite_ids"])
@@ -348,6 +355,35 @@ class CatalogEditor:
                    {"misconception_id": misconception_id, "fields": sorted(changes)})
             self._commit(db, course_id)
             return row
+
+    def delete_misconception(self, course_id: int, misconception_id: int,
+                             actor_id: int | None = None) -> None:
+        """Only a misconception nothing refers to can be deleted: no check item option is tagged with it
+        and no student has a record of it (those keep counting under its code); otherwise retire it."""
+        from app.storage.models import EvidenceLog, LearnerMisconception
+
+        with self._db() as db:
+            _get(db, CatalogMisconception, course_id, misconception_id, "misconception")
+            # locked until the commit: a learner update that started before this delete waits for it, and one
+            # holding the row (LearnerRepository._catalog_has) has its record visible to the checks below
+            row = db.exec(select(CatalogMisconception).where(CatalogMisconception.id == misconception_id)
+                          .with_for_update()).one()
+            items = db.exec(select(CheckItem.options).where(CheckItem.course_id == course_id)).all()
+            if any(o.get("misconception") == row.code for options in items for o in (options or {}).values()
+                   if isinstance(o, dict)):
+                raise CatalogConflict(
+                    "a check item option is tagged with this misconception; retire it instead")
+            for table in (LearnerMisconception, EvidenceLog):
+                used = db.exec(select(table.id).where(table.course_id == course_id,
+                                                      table.misconception_id == row.code)).first()
+                if used is not None:
+                    raise CatalogConflict("students have records of this misconception; retire it instead")
+            db.delete(row)
+            _audit(db, actor_id, "content.misconception.delete", course_id,
+                   {"misconception_id": misconception_id})
+            _bump(db, course_id)
+            db.commit()
+        self._changed()
 
     # ------------------------------------------------------------ accepted AI drafts (api-v2.md 3.7)
     # One transaction and one content check for a whole draft: either every row is created or none.

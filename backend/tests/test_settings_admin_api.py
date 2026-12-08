@@ -63,6 +63,20 @@ def test_system_settings_are_admin_only_versioned_and_restorable(world):
     assert all(p["kind"] in ("api", "worker") for p in status["processes"])
 
 
+def test_system_settings_list_what_the_admin_page_may_offer(world):
+    choices = world["root"].get(f"{V2}/admin/settings").json()["choices"]
+    assert set(choices["required_checkers"]) == {"medical_safety", "pii_leak", "profile_leak"}
+    assert set(choices["required_checkers"]) <= set(choices["checkers"])
+    assert choices["knowledge_models"]
+    assert {"ece", "general", "medical_science"} <= set(choices["course_types"])
+    # the choices are not stored: a save returns them again
+    current = world["root"].get(f"{V2}/admin/settings").json()
+    model = choices["knowledge_models"][0]
+    r = world["root"].put(f"{V2}/admin/settings", json={"values": {"knowledge_model": model},
+                                                        "version": current["version"]})
+    assert r.status_code == 200 and "choices" in r.json()
+
+
 def test_system_settings_say_what_an_unset_value_means(world):
     """V17 W9: empty fields on the admin page show the config file's value instead of nothing."""
     from app.core.config import get_settings
@@ -78,6 +92,21 @@ def test_system_settings_say_what_an_unset_value_means(world):
     stored = world["root"].put(f"{V2}/admin/settings", json={"values": {"level_hysteresis": 0.1},
                                                              "version": out["version"]}).json()
     assert stored["values"]["level_hysteresis"] == 0.1 and stored["defaults"] == defaults
+
+
+def test_an_emptied_local_model_field_goes_back_to_the_deployment_value(world):
+    """Q6: the admin page sends "" for an emptied field; it was refused (422), so the URL could not be
+    reset."""
+    root = world["root"]
+    version = root.get(f"{V2}/admin/settings").json()["version"]
+    bad = root.put(f"{V2}/admin/settings", json={"values": {"local_llm_url": "not a url"},
+                                                 "version": version})
+    assert bad.status_code == 422
+    emptied = root.put(f"{V2}/admin/settings", json={"values": {"local_llm_url": " ", "local_llm_model": ""},
+                                                     "version": version})
+    assert emptied.status_code == 200
+    values = emptied.json()["values"]
+    assert values["local_llm_url"] is None and values["local_llm_model"] is None
 
 
 def test_a_system_change_being_applied_locks_the_settings(world):
@@ -148,7 +177,7 @@ def test_admin_manages_instructor_accounts(world):
     assert root.patch(f"{V2}/admin/instructors/{aid}", json={"active": False}).json()["active"] is False
     bad = csrf_client(app).post(f"{V2}/auth/login", json={"username": "new.prof",
                                                          "password": new["temporary_password"]})
-    assert bad.status_code == 401
+    assert bad.status_code == 403  # the right password of a deactivated account (ACC m-26)
     promoted = root.patch(f"{V2}/admin/instructors/{aid}", json={"active": True, "role": "admin"})
     assert promoted.json()["role"] == "admin"
     temp = root.post(f"{V2}/admin/instructors/{aid}/reset-password").json()["temporary_password"]
@@ -177,3 +206,43 @@ def test_students_set_their_own_global_preferences_and_consent(world):
     assert alice.put(f"{V2}/me/preferences", json={"detail": "loud"}).status_code == 422
     assert alice.put(f"{V2}/me/consent", json={"given": False}).json() == {"given": False}
     assert alice.get(f"{V2}/me/preferences").json()["detail"] == "concise"  # withdrawing forgets the profile
+
+
+def test_level_limits_are_explained_in_plain_words(world):
+    """ACC m-24: the refusals name the levels, not internal field names, and an intermediate level narrower
+    than twice the buffer is refused (0.40 / 0.42 with a buffer of 0.05 was accepted)."""
+    root = world["root"]
+    version = root.get(f"{V2}/admin/settings").json()["version"]
+
+    def put(**values):
+        return root.put(f"{V2}/admin/settings", json={"values": values, "version": version})
+
+    order = put(level_basic_below=0.8, level_advanced_above=0.7)
+    assert order.status_code == 422
+    assert order.json()["detail"] == ("the basic level must end below the start of the advanced level, "
+                                      "both between 0 and 1")
+    band = put(level_basic_below=0.40, level_advanced_above=0.42, level_hysteresis=0.05)
+    assert band.status_code == 422
+    assert band.json()["detail"] == ("the intermediate level must be at least twice as wide as the "
+                                     "level buffer")
+    assert "level_" not in order.json()["detail"] + band.json()["detail"]
+    ok = put(level_basic_below=0.40, level_advanced_above=0.50, level_hysteresis=0.05)
+    assert ok.status_code == 200, ok.text
+
+
+def test_a_deactivated_account_is_told_so_only_with_the_right_password(world):
+    """ACC m-26: with the right password a deactivated account learns why it cannot log in; with a wrong one
+    the answer is the generic one, so nothing is revealed to someone guessing."""
+    services = world["services"]
+    bob, _ = services.accounts.create_student("bob", "Bob")
+    services.accounts.set_password(bob.id, PASSWORD, must_change=False)
+    services.accounts.update_student(bob.id, active=False)
+    anon = csrf_client(world["app"])
+    right = anon.post(f"{V2}/auth/login", json={"username": "bob", "password": PASSWORD})
+    assert right.status_code == 403 and "deactivated" in right.json()["detail"]
+    wrong = anon.post(f"{V2}/auth/login", json={"username": "bob", "password": PASSWORD + "x"})
+    assert wrong.status_code == 401 and wrong.json()["detail"] == "invalid username or password"
+    unknown = anon.post(f"{V2}/auth/login", json={"username": "nobody", "password": PASSWORD})
+    assert unknown.status_code == 401 and unknown.json()["detail"] == "invalid username or password"
+    v1 = anon.post("/api/v1/auth/login", json={"username": "bob", "password": PASSWORD})
+    assert v1.status_code == 401  # API v1 is frozen: the generic refusal

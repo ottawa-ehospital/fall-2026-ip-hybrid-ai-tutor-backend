@@ -13,9 +13,13 @@ import yaml
 from app.api.v1.ask import DEFAULT_FAILURE, FAILURE_MESSAGES, MODEL_UNAVAILABLE
 from app.api.v1.onboarding import PREFERENCE_QUESTIONS, Choice, PreferenceQuestion
 from app.learner.misconceptions import NOTE_HEADER
+from app.learner.own_record import NO_CONSENT_NOTE
 from app.llm.base import MODEL_BUSY_MESSAGE
 from app.pipeline.steps import generate, route, verify
 from app.privacy.profiles import CONSENT_BASE, STATISTICS_ONLY_NOTE
+
+# v2 tells the student, not the operator, that the model is down (Q6); v1 keeps its own sentence (frozen)
+MODEL_UNAVAILABLE_STUDENT = "The tutor's model is not available right now. Please try again in a few minutes."
 
 # the English constants, by the names fr.yaml uses
 ENGLISH = {
@@ -26,6 +30,7 @@ ENGLISH = {
     "CLOUD_LIMIT_NOTE": generate.CLOUD_LIMIT_NOTE,
     "GENERALIZED_NOTE": generate.GENERALIZED_NOTE,
     "LOCAL_CAPABILITY_NOTE": generate.LOCAL_CAPABILITY_NOTE,
+    "CLOUD_NO_HISTORY_NOTE": generate.CLOUD_NO_HISTORY_NOTE,
     "ANSWER_CUT_OFF_NOTE": generate.ANSWER_CUT_OFF_NOTE,
     "UNVERIFIED_SOURCES_NOTE": route.UNVERIFIED_SOURCES_NOTE,
     "UNCONFIRMED_SOURCES_NOTE": route.UNCONFIRMED_SOURCES_NOTE,
@@ -39,8 +44,10 @@ ENGLISH = {
     "DEFAULT_FAILURE": DEFAULT_FAILURE,
     "PRIVACY_FILTER_FAILURE": FAILURE_MESSAGES["privacy_filter"],
     "MODEL_UNAVAILABLE": MODEL_UNAVAILABLE,
+    "MODEL_UNAVAILABLE_STUDENT": MODEL_UNAVAILABLE_STUDENT,
     "MODEL_BUSY_MESSAGE": MODEL_BUSY_MESSAGE,
     "STATISTICS_ONLY_NOTE": STATISTICS_ONLY_NOTE,
+    "NO_CONSENT_NOTE": NO_CONSENT_NOTE,
 }
 
 # the v2 consent text in English: the reviewed v1 text names the old "What I know" page, now "My progress"

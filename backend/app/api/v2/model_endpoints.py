@@ -20,36 +20,53 @@ Admin = Annotated[CurrentUser, Depends(require_system_role("admin"))]
 CourseInstructor = Annotated[CourseAccess, Depends(require_course_role("instructor"))]
 
 
+Reasoning = Literal["default", "off", "low", "medium", "high"]
+
+
 class EndpointOut(BaseModel):
     id: int
     course_id: int | None
     name: str
-    kind: Literal["ollama", "openai_compat"]
+    kind: Literal["ollama", "openai_compat", "openai_responses"]
     base_url: str
     model: str
     trust: Literal["trusted_local", "external"]
     api_key_last4: str | None = None
     last_test_ok_at: datetime | None = None
+    # the neutral reasoning setting (Y15, G1-110): external OpenAI-compatible and Responses connections only
+    reasoning: Reasoning
+
+
+class SystemEndpointBrief(BaseModel):
+    """A system connection as a course's instructors see it, to choose it in the course settings: no address
+    and nothing about the key (the admin manages it)."""
+    id: int
+    name: str
+    kind: Literal["ollama", "openai_compat", "openai_responses"]
+    model: str
+    trust: Literal["trusted_local", "external"]
 
 
 class EndpointIn(BaseModel):
     name: str = Field(min_length=1, max_length=100)
-    kind: Literal["ollama", "openai_compat"]
+    kind: Literal["ollama", "openai_compat", "openai_responses"]
     base_url: str = Field(max_length=300)
     model: str = Field(min_length=1, max_length=100)
     trust: Literal["trusted_local", "external"] = "external"
     api_key: str | None = Field(None, max_length=500)
     confirm_controlled: bool = False  # "I control this service": required for trusted_local
+    reasoning: Reasoning = "default"
 
 
 class EndpointPatch(BaseModel):
     name: str | None = Field(None, min_length=1, max_length=100)
-    kind: Literal["ollama", "openai_compat"] | None = None
+    kind: Literal["ollama", "openai_compat", "openai_responses"] | None = None
     base_url: str | None = Field(None, max_length=300)
     model: str | None = Field(None, min_length=1, max_length=100)
     trust: Literal["trusted_local", "external"] | None = None
     api_key: str | None = Field(None, max_length=500)
     confirm_controlled: bool = False
+    reasoning: Reasoning | None = None
 
 
 def _key(request: Request) -> str | None:
@@ -146,6 +163,14 @@ async def test_system(request: Request, endpoint_id: int, user: Admin):
 def list_course(request: Request, access: CourseInstructor):
     return [_out(v) for v in registry.list_endpoints(request.app.state.services.engine,
                                                      course_id=access.course.id)]
+
+
+@router.get("/courses/{course_id}/model-endpoints/system", response_model=list[SystemEndpointBrief],
+            operation_id="course_system_model_endpoints_list")
+def list_system_for_course(request: Request, access: CourseInstructor):
+    """The system connections a course may choose in its settings (the settings check them again)."""
+    return [SystemEndpointBrief(id=v.id, name=v.name, kind=v.kind, model=v.model, trust=v.trust)
+            for v in registry.list_endpoints(request.app.state.services.engine, course_id=None)]
 
 
 @router.post("/courses/{course_id}/model-endpoints", response_model=EndpointOut, status_code=201,

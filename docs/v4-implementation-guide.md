@@ -47,7 +47,7 @@ Design documents that are part of this guide:
 - **Per-student overview**: the instructor can see each student and set a learning plan.
 - **Deployment** in the client's own environment.
 
-**v4 goal**: **evolve** the current code (no rewrite) into a multi-course, multi-instructor course tutor, **PACT** (Privacy-Aware Course Tutor; name chosen 2026-11-17):
+**v4 goal**: **evolve** the current code (no rewrite) into a multi-course, multi-instructor course tutor, **ScholarMind AI** (named PACT, Privacy-Aware Course Tutor, from 2026-11-17; renamed 2026-11-25, X9):
 - privacy rules per course type;
 - instructor AI;
 - one Docker Compose deployment.
@@ -311,7 +311,7 @@ Highlights:
 ### 4.8 Visibility modes (chosen per course by the instructor)
 
 The plan to make mode B usable by the student's choice (opt-in, refusing safe, no differencing) is
-[design/individual-view.md](design/individual-view.md) (task V23, not yet built).
+[design/individual-view.md](design/individual-view.md) (task V23, dropped by Z on 2026-12-07; kept for a later team).
 
 **v5 (V1, decision of 2026-11-17): instructors see class statistics only.** `learner.instructor_individual_view`
 is `false` (the default): every course runs in mode A, mode B cannot be chosen (HTTP 422), a course stored in
@@ -450,6 +450,22 @@ data); users build against the fakes without waiting for the real implementation
 The v5 tasks (`V1`... and the v4 tasks still open) are in [v5-plan.md](v5-plan.md); they follow the rules of
 this guide.
 
+### 7.0 After v4: the v5, v6 and v7 plans (state of 2026-12-07)
+
+The task lists after v4 are plans next to this guide. They add tasks, never rules: section 2 applies to every
+one of them. Task IDs keep their prefix across plans (a v5 `V10` is still `V10` in v7).
+
+| Plan | Written | IDs | What it covers | State on 2026-12-07 |
+|---|---|---|---|---|
+| [v5-plan.md](v5-plan.md) | 2026-11-17 (meeting with Prof. Abbas and Prof. Ismaeel) | `V1`... | statistics-only instructor view, privacy notice, drafts from a free request, web pages as material, closed loop, accounts from term to term, announcements, routing per course type | all merged except V10 to V12 (production); V19's per-type report merged (#221); V23 dropped (Z, 2026-12-07) |
+| [v6-plan.md](v6-plan.md) | 2026-11-24 (browser test) | `X1`..., `Q1`..., `M1`... | rename to ScholarMind AI, biomedical engineering course type, model behaviour fixes, the quality phase Q1 to Q16 before and after Design Day | all merged (X11 on by default, #230; S13 #231; T13 #228; M1 to M7 settled, #237) except Q9, which went to the next group |
+| [v7-plan.md](v7-plan.md) | 2026-11-30 | `Y1`... | interface redesign, newer OpenAI models, questions about the student's own learning, course questions answered from the course documents | all merged (Y19 option (c), #226; Y16: Z keeps DeepSeek for now, #233) except Y8 to Y12, cancelled |
+
+The work left is in [../TODO.md](../TODO.md): production (V10 to V12, V17),
+a manual screen reader check, the diagnostic items with the client and the final report and handover. The
+acceptance test of 2026-12-07 and its fixes (#247 to #258) are in HANDOVER section 2. Jira project G1 tracks the same IDs. [HANDOVER.md](HANDOVER.md) says where each area
+stands.
+
 ### 7.1 Zhenyan Xing (Z)
 
 | ID | Task | Sprint | Depends on | Main files | Done when |
@@ -481,6 +497,7 @@ this guide.
 | Z25 | Document scan on course material (found 2026-11-17): the CS50x pack's `assignments/pset_5.md`, public course text, was refused at upload as student data (`GRADE`). Find which text triggers it, measure the scan's refusals on all files of the eight open course packs, and keep refusals for real student data only | S8 | Z7 | `backend/app/privacy/`, `backend/app/rag/index_jobs.py` | no file of the eight packs is refused; the E6 scores are not worse |
 | Z26 | The module guideline is used (found 2026-11-17): **Guideline for the tutor** on the Modules page is stored, exported and imported, but no step of the ask pipeline reads it, so it has no effect on answers (also in v3); the instructor manual (section 3) says it is applied. Give the module's guideline to the generating model when the request is scoped to that module (local and cloud; it is instructor text, not student data), with a length limit, below the base rules so it cannot override them | S8 | Z16 | `backend/app/pipeline/steps/generate.py`, `backend/app/prompts/` | a test: a module guideline reaches the prompt of a question about that module and not of another module or the whole course; the manual's sentence is true |
 | Z27 | Security review of the whole system (asked for on 2026-11-17): authentication and sessions (cookies, password storage, rate limits, logout), CSRF, role checks of every endpoint (rules 3 and 9), SSRF of model connections and web search, uploads (archives, XML, size limits, document scan), prompt injection through course material and web results, stored API keys, headers and TLS of the proxy (CSP, HSTS), the two Compose networks and what is reachable from outside, database and worker exposure, logs (no question text), dependency and image scans, secrets in the repository history | S8 | Z10, Z13 | new `docs/SECURITY_REVIEW.md`; fixes in the owners' components | a report with each finding, its risk and an owner; high findings fixed or a task opened |
+| Z28 | Two containers with `docker run` (asked for on 2026-12-07): a frontend image (Caddy with the built frontend; the backend address, the site address and the trusted proxies from the environment) and a backend image (the api and the worker in one container, started api first, healthy when both are), next to PostgreSQL 16; the Compose stack stays as it is | S8 | V10 | new `deploy/run/`, `deploy/single/make_caddyfile.py`, `deploy/README.md` | the two images and a `postgres:16` container on one Docker network answer through the frontend, the worker runs, only the frontend publishes a port |
 
 **If behind, postpone in this order**: Z12 → Grafana and alerts in Z13 → `login_identity`.
 
@@ -522,7 +539,7 @@ this guide.
 | T8 | "Data may be sent to the cloud" notices (text from Z); en/fr strings of all new pages, including quizzes and the survey; no strings for the removed per-answer rating and style buttons | S6–S7 | Z11 | `frontend/src/i18n/` | notices in all three places |
 | T9 | Demo accounts and sample data scripts (through the API only); demo flow for both courses | S6 | Z9, S5 | `scripts/` | one command builds the demo |
 | T10 | Video (Nov 25); send French UI screenshots to Lavin and apply her corrections | S6 | T3 | — | delivered on time |
-| T11 | Renaming to **PACT** (Privacy-Aware Course Tutor; name chosen 2026-11-17; done by Z, see 7.5); accessibility self-check (keyboard, screen reader, contrast, zoom) (**done**, see [ACCESSIBILITY.md](ACCESSIBILITY.md); axe test in `frontend/src/test/Accessibility.test.tsx`) | S7 | name | `frontend/` | checklist |
+| T11 | Renaming to **PACT** (Privacy-Aware Course Tutor; name chosen 2026-11-17; done by Z, see 7.5; renamed again to **ScholarMind AI** on 2026-11-25, v6 X9); accessibility self-check (keyboard, screen reader, contrast, zoom) (**done**, see [ACCESSIBILITY.md](ACCESSIBILITY.md); axe test in `frontend/src/test/Accessibility.test.tsx`) | S7 | name | `frontend/` | checklist |
 | T12 | **In progress**: student manual ([STUDENT_MANUAL.md](STUDENT_MANUAL.md)) and instructor manual ([INSTRUCTOR_MANUAL.md](INSTRUCTOR_MANUAL.md), including the TA note in course-structure.md 3.4) are done; routing, frontend and web search handover still open | S8 | — | `docs/` | a new instructor can use it |
 | T13 | Web search (G1-92) + evaluation (G1-106). **Search done** (#88; [WEB_SEARCH.md](WEB_SEARCH.md): `off`, hosted `api` or self-hosted `searxng`, chosen at deployment); evaluation open: search API, allow-list, cleaning, results as passages for generation; query only from `search_query()`; outbound calls only through the single outbound helper | S7 | Z11, Z6 | new `backend/app/websearch/`, `config.yaml` pipeline | E4 audit: no personal data in search requests; evaluation report |
 | T14 | Remove Chinese from Markdown outside `docs/` (rule 14): rewrite `TODO.md` in English from section 7; move the Chinese copy of `GETTING_STARTED.md` from the repository root to `docs/GETTING_STARTED_zh.md` and fix its links; remove the Chinese lines of `README.md` and `GETTING_STARTED.md`. The Chinese test text in `frontend/src/test/Routing.test.tsx` stays (it tests Chinese input) | S5 | — | listed files | no Chinese in Markdown outside `docs/` |
@@ -593,12 +610,12 @@ owner reviews and approves the PR, and the area stays the owner's afterwards (ru
 | T13 (search) | T | web search with three deployment modes, the `web_search` step after `route`, allow-lists per course type, SearXNG Compose profile | #88 | review |
 | Z19 (evidence) | T | passages of the request's course count as on topic in `assess_evidence` and `select_passages` | see PR | review |
 | Z20 (structure drafts) | S | 4,096 output tokens, KC names as an enum in the schema, invalid prerequisite links dropped (was: the draft was rejected) | see PR | review |
-| T11 (renaming) | T | the product name PACT in the interface (English and French), the page title, the API title, README, AGENTS.md, the manuals, the UI design sketch, file header comments and the Grafana dashboard; internal names (`tutor` database user, `tutor_*` metrics, package names, repository name) and history unchanged | see PR | review |
+| T11 (renaming) | T | the product name PACT (since 2026-11-25 ScholarMind AI, X9) in the interface (English and French), the page title, the API title, README, AGENTS.md, the manuals, the UI design sketch, file header comments and the Grafana dashboard; internal names (`tutor` database user, `tutor_*` metrics, package names, repository name) and history unchanged | see PR | review |
 | T11 (accessibility part), T12 (manuals) | T | accessibility self-check and axe tests; student and instructor manuals | #74, #73 | review |
 
 From 2026-11-11, by the same decision, Z also works on the remaining S and T tasks of sections 7.2 and 7.3 in
 this way (one PR per task, listed in the table above when it is opened). Not started yet (2026-11-15): the web
-search evaluation (T13, G1-106); the video (T10); renaming (T11) started 2026-11-17 with the name PACT; the routing, frontend
+search evaluation (T13, G1-106); the video (T10); renaming (T11) started 2026-11-17 with the name PACT (ScholarMind AI since 2026-11-25); the routing, frontend
 and web search handover notes (T12); the `transformers` 5, `react-router` 7 and `vite`/`vitest` updates
 reported by the CI scans.
 
@@ -719,10 +736,20 @@ reported by the CI scans.
 | Web search | owned by T, following rule 6 |
 | Language | Chinese only in functional code and test data that handle Chinese input, without changing English behaviour; never in comments or in Markdown outside `docs/`; `*_zh.md` companions allowed in `docs/` (rule 14) |
 | Future maintainers | the student team that takes over the project |
+| Product name (2026-11-25, 2026-12-04) | ScholarMind AI (v6 X9); PACT only for the Design Day registration (X9r), back to ScholarMind AI after it (X9s, #191) |
+| Instructor view (2026-11-17, 2026-12-07) | class statistics only (v5 V1): the individual view (mode B) stays in the code, switched off by `learner.instructor_individual_view`; V23 (the individual view by the student's choice) dropped by Z on 2026-12-07 |
+| Deployment (2026-12-01) | the Compose stack and one container for plain `docker run` (#185); production on Prof. Abbas's AWS when he gives the details (V10 to V12) |
+| Phone pages (2026-12-05) | cancelled (v7 Y8 to Y12); the current narrow layout stays |
+| Cloud model (2026-11-30, 2026-12-06) | Y16 measured a newer OpenAI model with an independent judge (#224, #233); Z keeps DeepSeek for now |
+| Follow-ups (2026-12-06) | Y19 option (c): a follow-up is routed with its conversation (#226) |
+| Routing conditions (2026-12-07) | G1-99: the evidence check keeps its answerability condition (final agreement 0.87, #234); a course question the material does not answer stays local, answered as general knowledge (M2) |
+| Web search timeout (2026-12-07) | stays 30 s (M4; median 4.3 s, T13) |
+| Weak evidence (2026-12-06) | on by default (X11, #230) |
+| E4 with the E6 cases (2026-12-07) | not fixed: the remaining leaks (a lower-case self-given name, a grade relative to the class average) are phrasings students do not use with the tutor; the API v2 audit (Q11) has 0 leaks |
+| Two-container deployment (2026-12-07) | Z28: besides the Compose stack, a `docker run` deployment of two containers (frontend; backend = api and worker) and PostgreSQL 16 (deploy/README.md). Its backend may use the lab's vLLM server as the trusted local model connection (Z); the network path to it is set up by the lab and the deployer. Prometheus, Grafana and SearXNG are not part of it |
 
 **Open**:
-- project name: candidates HALO (Hybrid Adaptive Learning Orchestrator), COMPASS, CAIRN, MAPLE;
-- whether the vLLM machine runs all the time or only during class hours;
-- scope for this term (to confirm with Prof. Ismaeel and Prof. Abbas).
+- whether the production local model runs all the time or only during class hours (V12).
 
-**Not now**: a Chinese interface, ethics approval, backups and disk encryption, comparing cloud providers.
+**Not now**: a Chinese interface, the individual view by the student's choice (V23), ethics approval, disk encryption outside the AWS volume (V10), comparing cloud
+providers. Daily backups and a tested restore are done (Q15).

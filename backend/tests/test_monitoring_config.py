@@ -1,5 +1,4 @@
-"""Task Z13: the monitoring files (deploy/monitoring) match the metrics the app exports and stay internal.
-CI also checks them with promtool and amtool (.github/workflows/ci.yml)."""
+"""Task Z13: the monitoring files (deploy/monitoring) match the metrics the app exports and stay internal."""
 import json
 import re
 from pathlib import Path

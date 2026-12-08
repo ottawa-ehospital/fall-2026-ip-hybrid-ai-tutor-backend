@@ -79,15 +79,14 @@ outside. A Prometheus container in the stack scrapes `http://api:8000/metrics`:
 Values are per process; with several uvicorn workers, scrape each one or sum them. Prometheus, alerts and
 Grafana: the next section.
 
-**Scans in CI** (`.github/workflows/ci.yml`):
+**Scans** (this repository has no CI workflow; run them by hand before a release):
 
-| Scan | Where | Fails the build when |
+| Scan | Command (in `backend/`) | Fails when |
 |---|---|---|
-| `bandit` (code, medium and high) | backend job | a finding not in `backend/.bandit-baseline.json` |
-| `pip-audit` (installed Python packages) | backend job | an advisory not in `backend/.pip-audit-ignore` |
+| `bandit` (code, medium and high) | `python -m bandit -q -r app -ll -b .bandit-baseline.json` | a finding not in `backend/.bandit-baseline.json` |
+| `pip-audit` (installed Python packages) | `python -m pip_audit --skip-editable` with `--ignore-vuln` for each entry of `.pip-audit-ignore` | an advisory not in `backend/.pip-audit-ignore` |
 | `npm audit` (production dependencies) | frontend repository CI | a high or critical advisory |
 | `npm audit` (development tools) | frontend repository CI | never (report only) |
-| Trivy (built images, HIGH and CRITICAL with a fix) | docker job | never (report only) |
 
 Every entry in the baseline and the ignore list has its reason and its owner. Remove an entry when its fix is
 merged.

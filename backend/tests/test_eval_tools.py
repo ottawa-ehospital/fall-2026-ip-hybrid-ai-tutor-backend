@@ -1,7 +1,4 @@
-"""Step 14: the evaluation tools (E2 simulator, E4 auditor, the audit and personalization switches).
-
-The harnesses also run end to end in CI in smoke mode (see .github/workflows/ci.yml).
-"""
+"""Step 14: the evaluation tools (E2 simulator, E4 auditor, the audit and personalization switches)."""
 import json
 import sys
 from pathlib import Path

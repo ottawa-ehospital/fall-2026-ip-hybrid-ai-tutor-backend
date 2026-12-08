@@ -131,6 +131,15 @@ def test_cors_allows_vite_dev_server_with_credentials(api):
     assert r.headers.get("access-control-allow-credentials") == "true"
 
 
+def test_cors_allows_the_configured_frontends_only(api):
+    def preflight(origin):
+        return api.client.options("/api/v2/auth/me", headers={"Origin": origin,
+                                                               "Access-Control-Request-Method": "GET"})
+    for origin in ("https://main.d3t5g8zqrvgxar.amplifyapp.com", "https://scholarmindai.ca"):
+        assert preflight(origin).headers.get("access-control-allow-origin") == origin
+    assert "access-control-allow-origin" not in preflight("https://evil.example").headers
+
+
 def test_export_openapi(tmp_path):
     out = export_openapi(tmp_path / "openapi.json")
     text = out.read_text(encoding="utf-8")

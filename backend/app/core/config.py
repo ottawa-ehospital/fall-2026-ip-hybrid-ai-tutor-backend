@@ -214,6 +214,14 @@ class AuthConfig(Section):
 class ApiConfig(Section):
     # false: every /api/v1 route except /api/v1/health answers 404; the v2 frontend never uses API v1 (M2)
     v1_enabled: bool = True
+    # browser origins (scheme and host, no path) of frontends served from another site, besides the Vite dev
+    # server; e.g. API__CORS_ORIGINS='["https://tutor.example.edu"]'
+    cors_origins: list[str] = []
+
+    @field_validator("cors_origins")
+    @classmethod
+    def _bare_origins(cls, origins: list[str]) -> list[str]:
+        return [o.rstrip("/") for o in origins]
 
 
 class LocalLLMConfig(Section):

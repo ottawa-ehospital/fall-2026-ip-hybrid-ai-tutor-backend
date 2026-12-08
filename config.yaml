@@ -118,6 +118,9 @@ auth:
 
 api:
   v1_enabled: true                  # false in production (docker-compose.prod.yml): API v1 is frozen
+  cors_origins:                     # frontends on another site (the Vite dev server is always allowed)
+    - https://main.d3t5g8zqrvgxar.amplifyapp.com
+    - https://scholarmindai.ca
 
 llm:
   # the deployment's vLLM (VLLM_BASE_URL, VLLM_KEY in .env); model = the name the server lists under /models

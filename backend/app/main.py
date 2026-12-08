@@ -93,7 +93,8 @@ def create_app() -> FastAPI:
     app.middleware("http")(_v1_gate)
     app.middleware("http")(_no_store)
     app.add_middleware(metrics.MetricsMiddleware)
-    app.add_middleware(CORSMiddleware, allow_origins=DEV_ORIGINS, allow_credentials=True,  # session cookie
+    app.add_middleware(CORSMiddleware, allow_origins=DEV_ORIGINS + get_settings().api.cors_origins,
+                       allow_credentials=True,  # session cookie
                        allow_methods=["*"], allow_headers=["*"])
     app.include_router(api_router)
     app.include_router(api_router_v2)  # docs/design/api-v2.md; /api/v1 is frozen
